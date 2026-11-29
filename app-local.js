@@ -13,7 +13,6 @@ const formatDate = (iso) => { const [y,m,d]=iso.split('-'); return `${d}/${m}/${
 const gestationOffset = (p) => 280 - (Number(p.weeks)*7 + Number(p.days));
 const correctedDays = (date,p) => dayNumber(date)-dayNumber(p.birth)-gestationOffset(p);
 const chronologicalDays = (date,p) => dayNumber(date)-dayNumber(p.birth);
-const postmenstrualDays = (date,p) => Number(p.weeks)*7+Number(p.days)+chronologicalDays(date,p);
 const weeksDaysLabel = (days) => `${Math.floor(days/7)} tuần ${days%7} ngày`;
 function ageLabel(n) { if(n<0) return 'Chưa đến mốc 40 tuần'; if(n===0) return '0 ngày'; const w=Math.floor(n/7),d=n%7; return w ? `${w} tuần${d ? ` ${d} ngày` : ''}` : `${d} ngày`; }
 let state=structuredClone(DEFAULT);
@@ -60,7 +59,6 @@ function renderHeader(){
   const p=state.profile;
   if(!validDate(p.birth)||!WHO[p.sex]){
     $('chronologicalAge').textContent='Chưa thiết lập';$('correctedAge').textContent='Chưa thiết lập';$('dueDate').textContent='—';
-    $('postmenstrualAge').textContent='Tuổi thai hiện tại: —';
     $('heroSubtitle').textContent='Nhập thông tin của bé để bắt đầu theo dõi tuổi hiệu chỉnh.';
     document.querySelector('.info-card p').textContent='Tuổi hiệu chỉnh được tính từ tuổi thai lúc sinh đến mốc 40 tuần. Biểu đồ WHO bắt đầu từ tuổi hiệu chỉnh 0 ngày.';
     return;
@@ -69,8 +67,6 @@ function renderHeader(){
   $('chronologicalAge').textContent=ageLabel(chron);
   $('correctedAge').textContent=ageLabel(corr);
   $('dueDate').textContent=formatDate(due);
-  $('postmenstrualAge').textContent=`Tuổi thai hiện tại: ${weeksDaysLabel(postmenstrualDays(now,p))}`;
-  $('fentonChartLink').href=p.sex==='boys'?'https://live-ucalgary.ucalgary.ca/sites/default/files/teams/418/2025_English_Boys.pdf':'https://live-ucalgary.ucalgary.ca/sites/default/files/teams/418/2025_English_Girls.pdf';
   $('heroSubtitle').textContent=p.name ? `Theo dõi từng cột mốc của ${p.name} theo tuổi hiệu chỉnh.` : 'Theo dõi từng cột mốc của bé theo tuổi hiệu chỉnh.';
   document.querySelector('.info-card p').textContent=`Bé sinh ở ${p.weeks} tuần ${p.days} ngày, sớm hơn mốc 40 tuần ${gestationOffset(p)} ngày. Biểu đồ WHO bắt đầu từ tuổi hiệu chỉnh 0 ngày. Trước mốc này, bạn vẫn có thể lưu số đo, nhưng web sẽ không tính bách phân vị WHO.`;
 }
