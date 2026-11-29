@@ -1,0 +1,13 @@
+.comparison-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:20px}
+.comparison-grid .chart-section{min-width:0}
+.comparison-grid .section-heading{min-height:58px}
+.comparison-grid .chart-card{padding:20px}
+.comparison-grid .chart-summary{flex-wrap:wrap;gap:10px}
+.comparison-grid .chart-legend{flex-wrap:wrap;gap:8px}
+.fenton-section .chart-card{border-color:#e5dfe9}
+.fenton-section .who-pill{background:#eee8f2;color:#806b94}
+.fenton-section .chart-top{min-height:43px}
+.fenton-section .chart-legend{margin-top:5px}
+[hidden]{display:none!important}
+@media(max-width:850px){.comparison-grid{grid-template-columns:1fr;gap:25px}.comparison-grid .section-heading{min-height:0}}
+@media(max-width:580px){.comparison-grid .chart-card{padding:16px}}

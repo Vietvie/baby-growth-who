@@ -1,24 +1,21 @@
 # Lớn lên cùng bé
 
-Web theo dõi cân nặng và chiều dài theo chuẩn tăng trưởng WHO. Hồ sơ và số đo được lưu trong một Google Sheet riêng tư. Web dùng Google Identity Services để xin quyền Sheets API khi người dùng bấm **Kết nối Google**. Access token chỉ được giữ trong bộ nhớ của trang; sau khi đóng hoặc tải lại trang, cần kết nối lại. Web cần có mạng để xem và lưu dữ liệu.
+Web dành cho điện thoại để ghi cân nặng và chiều dài của bé sinh non, đối chiếu hai biểu đồ Fenton 2025 và WHO. Bản này lưu hồ sơ và số đo trong `localStorage` của trình duyệt đang dùng. Không cần Google Sheets hoặc tài khoản Google.
 
-## Kết nối Google Sheets
+Mở trang: https://vietvie.github.io/baby-growth-who/
 
-1. Dùng [Google Sheet riêng tư đã tạo](https://docs.google.com/spreadsheets/d/1tyPo1LUVVA8ysPw27C3HodSRY8fiXEvNWq-EUQotm7A/edit) với hai tab `Ho_so` và `So_do`.
-2. Trong Google Cloud Console, bật Google Sheets API và cấu hình Google Auth Platform cho tài khoản được phép sử dụng.
-3. Tạo OAuth client loại **Web application** với authorized JavaScript origin `https://vietvie.github.io`. Điền client ID và spreadsheet ID vào `cloud-config.js`.
-4. Sau khi web được cập nhật, mở trang bằng tài khoản Google có quyền sửa Sheet và bấm **Kết nối Google**.
+Trên iPhone, mở bằng Safari, chọn **Chia sẻ → Thêm vào Màn hình chính**. Số đo không tự đồng bộ giữa các thiết bị hoặc giữa Safari và các trình duyệt khác. Hãy dùng **Xuất sao lưu** để lưu tệp JSON; tệp này có thể được nhập trên máy khác. Xóa dữ liệu trang web trong Safari sẽ xóa số đo nếu không có bản sao lưu.
 
-Không đặt client secret hoặc access token trong repository. OAuth client ID và spreadsheet ID là các định danh công khai; quyền truy cập dữ liệu vẫn do Google OAuth và quyền của Sheet kiểm soát. Scope hiện dùng là `https://www.googleapis.com/auth/spreadsheets`.
+## Hai biểu đồ
 
-Bản sao lưu JSON từ phiên bản lưu trên thiết bị có thể được nhập bằng nút **Nhập bản sao lưu** sau khi kết nối. Nếu trình duyệt hiện tại có dữ liệu cũ, nút **Chuyển dữ liệu cũ trên máy** sẽ xuất hiện. Chức năng này thay thế dữ liệu đang có trong Sheet và chỉ xóa bản cũ trên máy sau khi lưu thành công.
+- Fenton 2025: tuổi thai hiện tại, từ khoảng 22 đến 50 tuần. Bảng LMS được tải khi mở lần đầu, sau đó được lưu trong trình duyệt để dùng lại. Chỉ dữ liệu tham chiếu được tải từ máy chủ ngoài; hồ sơ và số đo không được gửi đi.
+- WHO: tuổi hiệu chỉnh, bắt đầu ở mốc 40 tuần. Trước mốc đó, web vẫn lưu số đo nhưng chưa hiển thị bách phân vị WHO.
 
-## Dữ liệu tham chiếu
+Hai biểu đồ dùng chung các lần đo, chuyển giữa cân nặng và chiều dài bằng một nút. Bản này chưa hỗ trợ vòng đầu.
 
-- WHO Child Growth Standards: https://www.who.int/tools/child-growth-standards/standards/weight-for-age
-- WHO Child Growth Standards: https://www.who.int/tools/child-growth-standards/standards/length-height-for-age
-- Fenton 2025 (biểu đồ và công cụ chính thức): https://live-ucalgary.ucalgary.ca/resource/preterm-growth-chart/preterm-growth-chart
+## Nguồn
 
-Biểu đồ trong web là WHO theo tuổi hiệu chỉnh. Liên kết Fenton 2025 giúp đối chiếu giai đoạn sinh non; web chưa tự tính bách phân vị Fenton.
+- [Fenton 2025, University of Calgary](https://fentongrowth.ca/) và [dữ liệu LMS dùng cho web](https://opendataarchive.github.io/raw-data/fenton2025_lmsdata.csv)
+- [WHO cân nặng](https://www.who.int/tools/child-growth-standards/standards/weight-for-age), [WHO chiều dài](https://www.who.int/tools/child-growth-standards/standards/length-height-for-age)
 
-Web chỉ hỗ trợ theo dõi, không thay thế đánh giá của bác sĩ.
+Biểu đồ chỉ hỗ trợ theo dõi và đối chiếu, không thay thế đánh giá của bác sĩ.

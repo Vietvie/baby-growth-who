@@ -1,7 +1,7 @@
 {
   "name": "Lớn lên cùng bé",
   "short_name": "Lớn lên",
-  "description": "Theo dõi tăng trưởng WHO theo tuổi hiệu chỉnh, lưu dữ liệu trên thiết bị.",
+  "description": "Theo dõi tăng trưởng Fenton và WHO, lưu dữ liệu trên thiết bị.",
   "lang": "vi",
   "start_url": "./",
   "scope": "./",

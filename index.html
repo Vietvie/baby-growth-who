@@ -7,11 +7,12 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Lớn lên">
-  <meta name="description" content="Theo dõi cân nặng và chiều dài của bé theo chuẩn tăng trưởng WHO và tuổi hiệu chỉnh. Dữ liệu lưu trong Google Sheet riêng tư của bạn.">
+  <meta name="description" content="Theo dõi cân nặng và chiều dài của bé theo biểu đồ Fenton và WHO. Dữ liệu lưu trên thiết bị của bạn.">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-  <link rel="stylesheet" href="./style.css?v=6">
+  <link rel="stylesheet" href="./style.css?v=8">
+  <link rel="stylesheet" href="./fenton-style.css?v=8">
   <title>Lớn lên cùng bé · Theo dõi tăng trưởng</title>
 </head>
 <body>
@@ -27,14 +28,14 @@
           <div class="eyebrow"><span class="pulse-dot"></span> HÀNH TRÌNH CỦA BÉ</div>
           <h1 id="heroTitle">Mỗi ngày lớn lên,<br><span>một niềm vui nhỏ.</span></h1>
           <p id="heroSubtitle">Theo dõi từng cột mốc của bé theo tuổi hiệu chỉnh.</p>
-          <div class="hero-actions"><button id="addButton" class="primary-button" type="button"><span aria-hidden="true">＋</span> Thêm số đo</button><span class="private-note"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="8" width="12" height="9" rx="2"/><path d="M6.5 8V6a3.5 3.5 0 0 1 7 0v2"/></svg> Lưu trong Google Sheet của bạn</span></div>
+          <div class="hero-actions"><button id="addButton" class="primary-button" type="button"><span aria-hidden="true">＋</span> Thêm số đo</button><span class="private-note"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="8" width="12" height="9" rx="2"/><path d="M6.5 8V6a3.5 3.5 0 0 1 7 0v2"/></svg> Lưu trên thiết bị này</span></div>
         </div>
         <div class="hero-art" aria-hidden="true"><div class="art-sun"></div><div class="art-cloud art-cloud-one"></div><div class="art-cloud art-cloud-two"></div><div class="art-hill art-hill-back"></div><div class="art-hill art-hill-front"></div><div class="art-sprout"><span></span><span></span><i></i></div><div class="art-spark s1">✦</div><div class="art-spark s2">✧</div></div>
       </section>
 
-      <section class="cloud-card" id="cloudCard" aria-label="Kết nối Google Sheets">
-        <div><strong>Google Sheets</strong><p id="cloudStatus" role="status">Chưa kết nối</p><a href="https://docs.google.com/spreadsheets/d/1tyPo1LUVVA8ysPw27C3HodSRY8fiXEvNWq-EUQotm7A/edit" target="_blank" rel="noopener">Mở bảng dữ liệu của bé ↗</a></div>
-        <div class="cloud-actions"><button id="connectButton" class="primary-button" type="button">Kết nối Google</button><button id="refreshButton" class="outline-button" type="button" hidden>Tải lại</button><button id="migrateButton" class="outline-button" type="button" hidden>Chuyển dữ liệu cũ trên máy</button></div>
+      <section class="cloud-card connected" id="cloudCard" aria-label="Dữ liệu trên thiết bị">
+        <div><strong>Dữ liệu trên thiết bị</strong><p id="cloudStatus" role="status">Đang mở dữ liệu…</p><span>Chỉ trình duyệt này nhìn thấy số đo. Hãy xuất bản sao lưu định kỳ.</span></div>
+        <div class="cloud-actions"><button id="exportQuickButton" class="outline-button" type="button">Xuất sao lưu</button></div>
       </section>
 
       <section class="age-strip" aria-label="Thông tin tuổi của bé">
@@ -49,11 +50,23 @@
         <div class="preterm-icon" aria-hidden="true">✳</div>
         <div class="preterm-body">
           <div class="preterm-heading"><div><div class="section-kicker">DÀNH CHO BÉ SINH NON</div><h2 id="pretermTitle">Biểu đồ Fenton 2025</h2></div><span class="preterm-age" id="postmenstrualAge">Tuổi thai hiện tại: —</span></div>
-          <p>Fenton theo tuổi thai 22–50 tuần, gồm cân nặng, chiều dài và vòng đầu. Biểu đồ WHO bên dưới dùng tuổi hiệu chỉnh và không cho cùng kết quả bách phân vị trong giai đoạn này.</p>
+          <p>Biểu đồ Fenton bên dưới theo tuổi thai 22–50 tuần; biểu đồ WHO theo tuổi hiệu chỉnh. Bản này theo dõi cân nặng và chiều dài.</p>
           <div class="preterm-links"><a id="fentonChartLink" href="https://live-ucalgary.ucalgary.ca/sites/default/files/teams/418/2025_English_Girls.pdf" target="_blank" rel="noopener">Xem biểu đồ Fenton gốc</a><a href="https://fentongrowth.ca/" target="_blank" rel="noopener">Mở công cụ Fenton chính thức</a></div>
-          <p class="preterm-footnote">Web này chưa tự tính bách phân vị Fenton. Khi mở công cụ bên ngoài, dữ liệu bạn nhập ở đó chịu chính sách của trang đó.</p>
+          <p class="preterm-footnote">Hai biểu đồ dùng chung số đo. Fenton tính theo tuổi thai hiện tại đến 50 tuần; WHO tính theo tuổi hiệu chỉnh từ mốc 40 tuần.</p>
         </div>
       </section>
+
+      <div class="comparison-grid" aria-label="Đối chiếu biểu đồ Fenton và WHO">
+  <section class="chart-section fenton-section" aria-labelledby="fentonChartTitle">
+    <div class="section-heading"><div><div class="section-kicker">THEO TUỔI THAI HIỆN TẠI</div><h2 id="fentonChartTitle">Biểu đồ Fenton 2025</h2></div><div class="who-pill">Fenton</div></div>
+    <div class="chart-card">
+      <div class="chart-top"><span class="small-label" id="fentonMetricLabel">CÂN NẶNG · KG</span><select id="fentonRangeSelect" aria-label="Khoảng tuổi thai Fenton"><option value="focus">Gần tuổi của bé</option><option value="all">22–50 tuần</option></select></div>
+      <div class="chart-summary"><div><span class="small-label" id="fentonLatestLabel">SỐ ĐO GẦN NHẤT</span><div class="latest-value"><strong id="fentonLatestValue">Chưa có số đo</strong><span id="fentonLatestUnit"></span></div></div><div id="fentonPercentileBadge" class="percentile-badge muted">Thêm số đo để xem vị trí</div></div>
+      <div class="plot-wrap"><svg id="fentonGrowthChart" viewBox="0 0 390 310" role="img" aria-label="Biểu đồ bách phân vị Fenton 2025"></svg></div>
+      <div class="chart-legend"><span><i class="legend-line coral"></i> Số đo của bé</span><span><i class="legend-line dark"></i> Trung vị P50</span><span><i class="legend-line soft"></i> P3, P10, P90, P97</span></div>
+      <p class="chart-caption">Tuổi thai hiện tại = tuổi thai lúc sinh + số ngày sau sinh. Dùng cùng lần đo với biểu đồ WHO; Fenton hiển thị đến 50 tuần. Nguồn: Fenton 2025 Clinical Calculator v1.1, University of Calgary. Chạm vào điểm để sửa số đo.</p>
+    </div>
+  </section>
 
       <section class="chart-section" aria-labelledby="chartTitle">
         <div class="section-heading"><div><div class="section-kicker">THEO TUỔI HIỆU CHỈNH</div><h2 id="chartTitle">Biểu đồ WHO</h2></div><div class="who-pill">WHO</div></div>
@@ -66,17 +79,19 @@
         </div>
       </section>
 
+      </div>
+
       <section class="history-section" aria-labelledby="historyTitle"><div class="section-heading"><div><div class="section-kicker">NHẬT KÝ CỦA BÉ</div><h2 id="historyTitle">Các lần đo</h2></div><button id="addTextButton" class="text-button" type="button">+ Thêm số đo</button></div><div id="historyList" class="history-list"></div></section>
 
       <section class="info-card"><div class="info-icon">i</div><div><strong>Về tuổi hiệu chỉnh</strong><p>Tuổi hiệu chỉnh được tính từ tuổi thai lúc sinh đến mốc 40 tuần. Biểu đồ WHO bắt đầu từ tuổi hiệu chỉnh 0 ngày.</p><p>Các ngày nằm giữa mốc tuần hoặc tháng trong bảng WHO được ước tính bằng nội suy LMS.</p></div></section>
-      <section class="install-card"><div class="install-mark" aria-hidden="true">✿</div><div><strong>Đưa web ra màn hình iPhone</strong><p>Mở liên kết bằng Safari, chạm nút Chia sẻ □↑, rồi chọn “Thêm vào Màn hình chính”. Cần có mạng và kết nối Google để xem hoặc lưu số đo.</p></div></section>
+      <section class="install-card"><div class="install-mark" aria-hidden="true">✿</div><div><strong>Đưa web ra màn hình iPhone</strong><p>Mở liên kết bằng Safari, chạm nút Chia sẻ □↑, rồi chọn “Thêm vào Màn hình chính”. Số đo lưu trong trình duyệt iPhone này. Fenton cần mạng khi tải bảng tham chiếu lần đầu.</p></div></section>
     </main>
-    <footer><span>Được làm để lưu giữ từng bước lớn lên ♡</span><span>Chỉ dùng để theo dõi, không thay thế tư vấn của bác sĩ.</span><div class="source-links">Nguồn: <a href="https://www.who.int/tools/child-growth-standards/standards/weight-for-age" target="_blank" rel="noopener">WHO cân nặng</a> · <a href="https://www.who.int/tools/child-growth-standards/standards/length-height-for-age" target="_blank" rel="noopener">WHO chiều dài</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK586708/" target="_blank" rel="noopener">Tuổi hiệu chỉnh</a></div></footer>
+    <footer><span>Được làm để lưu giữ từng bước lớn lên ♡</span><span>Chỉ dùng để theo dõi, không thay thế tư vấn của bác sĩ.</span><div class="source-links">Nguồn: <a href="https://fentongrowth.ca/" target="_blank" rel="noopener">Fenton 2025</a> · <a href="https://www.who.int/tools/child-growth-standards/standards/weight-for-age" target="_blank" rel="noopener">WHO cân nặng</a> · <a href="https://www.who.int/tools/child-growth-standards/standards/length-height-for-age" target="_blank" rel="noopener">WHO chiều dài</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK586708/" target="_blank" rel="noopener">Tuổi hiệu chỉnh</a></div></footer>
   </div>
 
   <dialog id="measureDialog" class="sheet"><form id="measureForm" method="dialog"><div class="sheet-head"><div><div class="section-kicker">GHI LẠI CỘT MỐC</div><h2 id="measureTitle">Thêm số đo</h2></div><button type="button" class="close-button" data-close="measureDialog" aria-label="Đóng">×</button></div><input id="measurementId" type="hidden"><label>Ngày đo<input id="measurementDate" type="date" required></label><div class="form-grid"><label>Cân nặng <span>(kg)</span><input id="measurementWeight" type="text" inputmode="decimal" placeholder="Ví dụ: 3,2"></label><label>Chiều dài <span>(cm)</span><input id="measurementLength" type="text" inputmode="decimal" placeholder="Ví dụ: 51,5"></label></div><label>Ghi chú <span>(tùy chọn)</span><textarea id="measurementNote" rows="2" placeholder="Một điều đáng nhớ hôm nay..."></textarea></label><p class="form-hint">Nhập ít nhất một số đo. Chiều dài là số đo khi bé nằm.</p><div id="measureError" class="form-error" role="alert"></div><div class="sheet-actions"><button id="deleteMeasurement" class="danger-button" type="button" hidden>Xóa lần đo</button><button class="primary-button" type="submit">Lưu số đo</button></div></form></dialog>
 
-  <dialog id="settingsDialog" class="sheet"><form id="settingsForm" method="dialog"><div class="sheet-head"><div><div class="section-kicker">HỒ SƠ CỦA BÉ</div><h2>Thiết lập</h2></div><button type="button" class="close-button" data-close="settingsDialog" aria-label="Đóng">×</button></div><label>Tên gọi của bé <span>(tùy chọn)</span><input id="babyName" type="text" maxlength="30" placeholder="Bé yêu"></label><label>Giới tính dùng cho biểu đồ WHO<select id="babySex" required><option value="" disabled selected>Chọn giới tính</option><option value="girls">Bé gái</option><option value="boys">Bé trai</option></select></label><label>Ngày sinh<input id="babyBirth" type="date" required></label><div class="form-grid"><label>Tuổi thai lúc sinh · tuần<input id="gestationWeeks" type="number" min="20" max="42" required></label><label>Thêm ngày<input id="gestationDays" type="number" min="0" max="6" required></label></div><p class="form-hint">Tuổi hiệu chỉnh = tuổi thực − số ngày sinh sớm hơn 40 tuần.</p><div id="settingsError" class="form-error" role="alert"></div><button class="primary-button full-width" type="submit">Lưu thông tin</button><div class="data-tools"><h3>Dữ liệu trong Google Sheet</h3><p>Bạn có thể xuất bản sao lưu hoặc nhập dữ liệu cũ từ tệp JSON. Nhập sẽ thay thế toàn bộ hồ sơ và số đo trong Sheet.</p><div class="data-buttons"><button id="exportButton" type="button" class="outline-button">Xuất bản sao lưu</button><button id="importButton" type="button" class="outline-button">Nhập bản sao lưu</button><input id="importFile" type="file" accept="application/json,.json" hidden></div></div></form></dialog>
-  <script type="module" src="./app.js?v=6"></script>
+  <dialog id="settingsDialog" class="sheet"><form id="settingsForm" method="dialog"><div class="sheet-head"><div><div class="section-kicker">HỒ SƠ CỦA BÉ</div><h2>Thiết lập</h2></div><button type="button" class="close-button" data-close="settingsDialog" aria-label="Đóng">×</button></div><label>Tên gọi của bé <span>(tùy chọn)</span><input id="babyName" type="text" maxlength="30" placeholder="Bé yêu"></label><label>Giới tính dùng cho biểu đồ<select id="babySex" required><option value="" disabled selected>Chọn giới tính</option><option value="girls">Bé gái</option><option value="boys">Bé trai</option></select></label><label>Ngày sinh<input id="babyBirth" type="date" required></label><div class="form-grid"><label>Tuổi thai lúc sinh · tuần<input id="gestationWeeks" type="number" min="20" max="42" required></label><label>Thêm ngày<input id="gestationDays" type="number" min="0" max="6" required></label></div><p class="form-hint">Tuổi hiệu chỉnh = tuổi thực − số ngày sinh sớm hơn 40 tuần.</p><div id="settingsError" class="form-error" role="alert"></div><button class="primary-button full-width" type="submit">Lưu thông tin</button><div class="data-tools"><h3>Dữ liệu trên thiết bị</h3><p>Bạn có thể xuất bản sao lưu hoặc nhập dữ liệu cũ từ tệp JSON. Nhập sẽ thay thế toàn bộ hồ sơ và số đo trên thiết bị này.</p><div class="data-buttons"><button id="exportButton" type="button" class="outline-button">Xuất bản sao lưu</button><button id="importButton" type="button" class="outline-button">Nhập bản sao lưu</button><input id="importFile" type="file" accept="application/json,.json" hidden></div></div></form></dialog>
+  <script type="module" src="./app-local.js?v=8"></script>
 </body>
 </html>
