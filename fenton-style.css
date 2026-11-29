@@ -9,5 +9,7 @@
 .fenton-section .chart-top{min-height:43px}
 .fenton-section .chart-legend{margin-top:5px}
 [hidden]{display:none!important}
+.update-notice{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0;padding:12px 16px;border:1px solid #e4d5e4;border-radius:16px;background:#fbf5fc;color:#654d70;font-size:14px}
+.update-notice .outline-button{white-space:nowrap}
 @media(max-width:850px){.comparison-grid{grid-template-columns:1fr;gap:25px}.comparison-grid .section-heading{min-height:0}}
-@media(max-width:580px){.comparison-grid .chart-card{padding:16px}}
+@media(max-width:580px){.comparison-grid .chart-card{padding:16px}.update-notice{align-items:stretch;flex-direction:column}}

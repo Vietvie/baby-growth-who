@@ -1,10 +1,10 @@
-const CACHE = 'lon-len-v8';
-const CORE = ['./','./index.html','./style.css?v=8','./fenton-style.css?v=8','./app-local.js?v=8','./local-storage.js','./fenton-reference.js','./who-data.js','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
+const CACHE = 'lon-len-v9';
+const CORE = ['./','./index.html','./style.css?v=9','./fenton-style.css?v=9','./app-local.js?v=9','./local-storage.js','./fenton-reference.js','./who-data.js','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('lon-len-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET' || new URL(event.request.url).origin !== self.location.origin) return;

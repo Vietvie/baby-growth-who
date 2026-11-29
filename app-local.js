@@ -186,7 +186,18 @@ $('exportButton').addEventListener('click',exportData);$('importButton').addEven
 render();
 setCloudStatus('Đang mở dữ liệu trên thiết bị…',true);
 window.addEventListener('resize',renderChart);
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js?v=8').catch(()=>{}));
+if ('serviceWorker' in navigator) {
+  const hadController = Boolean(navigator.serviceWorker.controller);
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (hadController) $('updateNotice').hidden = false;
+  });
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js', { updateViaCache: 'none' })
+      .then(registration => registration.update().catch(() => {}))
+      .catch(() => {});
+  });
+}
+$('updateButton').addEventListener('click', () => location.reload());
 
 // Both charts use the same measurement records. Fenton uses postmenstrual age.
 function fentonLms(kind, ageUnits) {

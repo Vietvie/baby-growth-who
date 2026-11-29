@@ -11,8 +11,8 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-  <link rel="stylesheet" href="./style.css?v=8">
-  <link rel="stylesheet" href="./fenton-style.css?v=8">
+  <link rel="stylesheet" href="./style.css?v=9">
+  <link rel="stylesheet" href="./fenton-style.css?v=9">
   <title>Lớn lên cùng bé · Theo dõi tăng trưởng</title>
 </head>
 <body>
@@ -37,6 +37,7 @@
         <div><strong>Dữ liệu trên thiết bị</strong><p id="cloudStatus" role="status">Đang mở dữ liệu…</p><span>Chỉ trình duyệt này nhìn thấy số đo. Hãy xuất bản sao lưu định kỳ.</span></div>
         <div class="cloud-actions"><button id="exportQuickButton" class="outline-button" type="button">Xuất sao lưu</button></div>
       </section>
+      <div id="updateNotice" class="update-notice" role="status" hidden><span>Đã có phiên bản mới của web.</span><button id="updateButton" class="outline-button" type="button">Tải bản mới</button></div>
 
       <section class="age-strip" aria-label="Thông tin tuổi của bé">
         <div class="age-item"><span class="age-icon lilac" aria-hidden="true">♡</span><div><span class="small-label">Tuổi thực</span><strong id="chronologicalAge">—</strong></div></div>
@@ -84,7 +85,7 @@
       <section class="history-section" aria-labelledby="historyTitle"><div class="section-heading"><div><div class="section-kicker">NHẬT KÝ CỦA BÉ</div><h2 id="historyTitle">Các lần đo</h2></div><button id="addTextButton" class="text-button" type="button">+ Thêm số đo</button></div><div id="historyList" class="history-list"></div></section>
 
       <section class="info-card"><div class="info-icon">i</div><div><strong>Về tuổi hiệu chỉnh</strong><p>Tuổi hiệu chỉnh được tính từ tuổi thai lúc sinh đến mốc 40 tuần. Biểu đồ WHO bắt đầu từ tuổi hiệu chỉnh 0 ngày.</p><p>Các ngày nằm giữa mốc tuần hoặc tháng trong bảng WHO được ước tính bằng nội suy LMS.</p></div></section>
-      <section class="install-card"><div class="install-mark" aria-hidden="true">✿</div><div><strong>Đưa web ra màn hình iPhone</strong><p>Mở liên kết bằng Safari, chạm nút Chia sẻ □↑, rồi chọn “Thêm vào Màn hình chính”. Số đo lưu trong trình duyệt iPhone này. Fenton cần mạng khi tải bảng tham chiếu lần đầu.</p></div></section>
+      <section class="install-card"><div class="install-mark" aria-hidden="true">✿</div><div><strong>Đưa web ra màn hình iPhone</strong><p>Mở liên kết bằng Safari, chạm Chia sẻ □↑, rồi chọn “Thêm vào Màn hình chính”. App trên Màn hình chính có vùng lưu dữ liệu riêng với Safari; nếu đã nhập số đo trong Safari, hãy xuất rồi nhập bản sao lưu trong app. Fenton cần mạng khi tải bảng tham chiếu lần đầu.</p></div></section>
     </main>
     <footer><span>Được làm để lưu giữ từng bước lớn lên ♡</span><span>Chỉ dùng để theo dõi, không thay thế tư vấn của bác sĩ.</span><div class="source-links">Nguồn: <a href="https://fentongrowth.ca/" target="_blank" rel="noopener">Fenton 2025</a> · <a href="https://www.who.int/tools/child-growth-standards/standards/weight-for-age" target="_blank" rel="noopener">WHO cân nặng</a> · <a href="https://www.who.int/tools/child-growth-standards/standards/length-height-for-age" target="_blank" rel="noopener">WHO chiều dài</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK586708/" target="_blank" rel="noopener">Tuổi hiệu chỉnh</a></div></footer>
   </div>
@@ -92,6 +93,6 @@
   <dialog id="measureDialog" class="sheet"><form id="measureForm" method="dialog"><div class="sheet-head"><div><div class="section-kicker">GHI LẠI CỘT MỐC</div><h2 id="measureTitle">Thêm số đo</h2></div><button type="button" class="close-button" data-close="measureDialog" aria-label="Đóng">×</button></div><input id="measurementId" type="hidden"><label>Ngày đo<input id="measurementDate" type="date" required></label><div class="form-grid"><label>Cân nặng <span>(kg)</span><input id="measurementWeight" type="text" inputmode="decimal" placeholder="Ví dụ: 3,2"></label><label>Chiều dài <span>(cm)</span><input id="measurementLength" type="text" inputmode="decimal" placeholder="Ví dụ: 51,5"></label></div><label>Ghi chú <span>(tùy chọn)</span><textarea id="measurementNote" rows="2" placeholder="Một điều đáng nhớ hôm nay..."></textarea></label><p class="form-hint">Nhập ít nhất một số đo. Chiều dài là số đo khi bé nằm.</p><div id="measureError" class="form-error" role="alert"></div><div class="sheet-actions"><button id="deleteMeasurement" class="danger-button" type="button" hidden>Xóa lần đo</button><button class="primary-button" type="submit">Lưu số đo</button></div></form></dialog>
 
   <dialog id="settingsDialog" class="sheet"><form id="settingsForm" method="dialog"><div class="sheet-head"><div><div class="section-kicker">HỒ SƠ CỦA BÉ</div><h2>Thiết lập</h2></div><button type="button" class="close-button" data-close="settingsDialog" aria-label="Đóng">×</button></div><label>Tên gọi của bé <span>(tùy chọn)</span><input id="babyName" type="text" maxlength="30" placeholder="Bé yêu"></label><label>Giới tính dùng cho biểu đồ<select id="babySex" required><option value="" disabled selected>Chọn giới tính</option><option value="girls">Bé gái</option><option value="boys">Bé trai</option></select></label><label>Ngày sinh<input id="babyBirth" type="date" required></label><div class="form-grid"><label>Tuổi thai lúc sinh · tuần<input id="gestationWeeks" type="number" min="20" max="42" required></label><label>Thêm ngày<input id="gestationDays" type="number" min="0" max="6" required></label></div><p class="form-hint">Tuổi hiệu chỉnh = tuổi thực − số ngày sinh sớm hơn 40 tuần.</p><div id="settingsError" class="form-error" role="alert"></div><button class="primary-button full-width" type="submit">Lưu thông tin</button><div class="data-tools"><h3>Dữ liệu trên thiết bị</h3><p>Bạn có thể xuất bản sao lưu hoặc nhập dữ liệu cũ từ tệp JSON. Nhập sẽ thay thế toàn bộ hồ sơ và số đo trên thiết bị này.</p><div class="data-buttons"><button id="exportButton" type="button" class="outline-button">Xuất bản sao lưu</button><button id="importButton" type="button" class="outline-button">Nhập bản sao lưu</button><input id="importFile" type="file" accept="application/json,.json" hidden></div></div></form></dialog>
-  <script type="module" src="./app-local.js?v=8"></script>
+  <script type="module" src="./app-local.js?v=9"></script>
 </body>
 </html>
