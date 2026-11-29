@@ -1,6 +1,17 @@
 # Lớn lên cùng bé
 
-Web theo dõi cân nặng và chiều dài theo chuẩn tăng trưởng WHO. Người dùng nhập thông tin của bé khi mở trang; hồ sơ và số đo được lưu trong localStorage của trình duyệt, không nằm trong repository và không được gửi tới máy chủ.
+Web theo dõi cân nặng và chiều dài theo chuẩn tăng trưởng WHO. Hồ sơ và số đo được lưu trong một Google Sheet riêng tư. Web dùng Google Identity Services để xin quyền Sheets API khi người dùng bấm **Kết nối Google**. Access token chỉ được giữ trong bộ nhớ của trang; sau khi đóng hoặc tải lại trang, cần kết nối lại. Web cần có mạng để xem và lưu dữ liệu.
+
+## Kết nối Google Sheets
+
+1. Dùng [Google Sheet riêng tư đã tạo](https://docs.google.com/spreadsheets/d/1tyPo1LUVVA8ysPw27C3HodSRY8fiXEvNWq-EUQotm7A/edit) với hai tab `Ho_so` và `So_do`.
+2. Trong Google Cloud Console, bật Google Sheets API và cấu hình Google Auth Platform cho tài khoản được phép sử dụng.
+3. Tạo OAuth client loại **Web application** với authorized JavaScript origin `https://vietvie.github.io`. Điền client ID và spreadsheet ID vào `cloud-config.js`.
+4. Sau khi web được cập nhật, mở trang bằng tài khoản Google có quyền sửa Sheet và bấm **Kết nối Google**.
+
+Không đặt client secret hoặc access token trong repository. OAuth client ID và spreadsheet ID là các định danh công khai; quyền truy cập dữ liệu vẫn do Google OAuth và quyền của Sheet kiểm soát. Scope hiện dùng là `https://www.googleapis.com/auth/spreadsheets`.
+
+Bản sao lưu JSON từ phiên bản lưu trên thiết bị có thể được nhập bằng nút **Nhập bản sao lưu** sau khi kết nối. Nếu trình duyệt hiện tại có dữ liệu cũ, nút **Chuyển dữ liệu cũ trên máy** sẽ xuất hiện. Chức năng này thay thế dữ liệu đang có trong Sheet và chỉ xóa bản cũ trên máy sau khi lưu thành công.
 
 ## Dữ liệu tham chiếu
 

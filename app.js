@@ -1,7 +1,8 @@
 import { WHO } from './who-data.js';
+import { configured, connected, connectGoogle, preloadIdentity, readSheet, writeProfile, addMeasurement, updateMeasurement, deleteMeasurement, replaceSheet } from './cloud-sheet.js?v=6';
 
-const KEY = 'lon-len-cung-be-v1';
 const DEFAULT = { profile: { name: '', sex: '', birth: '', weeks: null, days: null }, measurements: [] };
+const LEGACY_KEY = 'lon-len-cung-be-v1';
 const $ = (id) => document.getElementById(id);
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
 const dayNumber = (iso) => { const [y,m,d] = iso.split('-').map(Number); return Date.UTC(y,m-1,d)/86400000; };
@@ -13,15 +14,13 @@ const chronologicalDays = (date,p) => dayNumber(date)-dayNumber(p.birth);
 const postmenstrualDays = (date,p) => Number(p.weeks)*7+Number(p.days)+chronologicalDays(date,p);
 const weeksDaysLabel = (days) => `${Math.floor(days/7)} tuần ${days%7} ngày`;
 function ageLabel(n) { if(n<0) return 'Chưa đến mốc 40 tuần'; if(n===0) return '0 ngày'; const w=Math.floor(n/7),d=n%7; return w ? `${w} tuần${d ? ` ${d} ngày` : ''}` : `${d} ngày`; }
-function safeLoad() {
-  try { const raw=JSON.parse(localStorage.getItem(KEY)); if(raw && raw.profile && Array.isArray(raw.measurements)) return raw; }
-  catch (_) {}
-  return structuredClone(DEFAULT);
-}
-let state=safeLoad();
+let state=structuredClone(DEFAULT);
 let metric='weight';
 let months=6;
-function save() { try { localStorage.setItem(KEY,JSON.stringify(state)); return true; } catch (_) { alert('Không lưu được trên thiết bị. Hãy kiểm tra dung lượng hoặc quyền lưu trữ của trình duyệt.'); return false; } }
+function setCloudStatus(message,ready=false){$('cloudStatus').textContent=message;$('cloudCard').classList.toggle('connected',ready);$('connectButton').textContent=ready?'Kết nối lại':'Kết nối Google';$('refreshButton').hidden=!ready;}
+function legacyBackup(){try{return localStorage.getItem(LEGACY_KEY);}catch{return null;}}
+async function refreshData(){const data=await readSheet();state={profile:data.profile,measurements:data.measurements};render();setCloudStatus('Đã kết nối · dữ liệu trong Google Sheet',true);$('migrateButton').hidden=!legacyBackup();}
+function cloudError(error){setCloudStatus(error.message||'Không kết nối được Google Sheets.',connected());}
 function lerp(a,b,t){return a+(b-a)*t}
 function lmsAt(kind,days){
   if(days<0) return null;
@@ -120,43 +119,75 @@ function renderHistory(){
 }
 function render(){renderHeader();renderChart();renderHistory();}
 function openMeasure(id){
+  if(!connected()){alert('Hãy kết nối Google Sheets trước khi thêm số đo.');return;}
   if(!validDate(state.profile.birth)||!WHO[state.profile.sex]){openSettings();return;}
   const m=state.measurements.find(v=>v.id===id);
   $('measureTitle').textContent=m?'Sửa số đo':'Thêm số đo';$('measurementId').value=m?.id||'';$('measurementDate').value=m?.date||today();$('measurementDate').min=state.profile.birth;$('measurementDate').max=today();$('measurementWeight').value=m?.weight??'';$('measurementLength').value=m?.length??'';$('measurementNote').value=m?.note||'';$('measureError').textContent='';$('deleteMeasurement').hidden=!m;$('measureDialog').showModal();
 }
 function openSettings(){
+  if(!connected()){alert('Hãy kết nối Google Sheets trước khi sửa hồ sơ.');return;}
   const p=state.profile;$('babyName').value=p.name||'';$('babySex').value=p.sex||'';$('babyBirth').value=p.birth||'';$('babyBirth').max=today();$('gestationWeeks').value=p.weeks??'';$('gestationDays').value=p.days??'';$('settingsError').textContent='';$('settingsDialog').showModal();
 }
-function measureSubmit(e){
+async function measureSubmit(e){
   e.preventDefault();const date=$('measurementDate').value,weightRaw=$('measurementWeight').value.trim(),lengthRaw=$('measurementLength').value.trim(),weight=weightRaw?parseDecimal(weightRaw):null,length=lengthRaw?parseDecimal(lengthRaw):null;
   if(!validDate(date)||date<state.profile.birth||date>today()){ $('measureError').textContent='Ngày đo phải từ ngày sinh đến hôm nay.';return; }
   if(weight===null&&length===null){$('measureError').textContent='Vui lòng nhập cân nặng hoặc chiều dài.';return;}
   if(weight!==null&&(!Number.isFinite(weight)||weight<0.3||weight>30)){ $('measureError').textContent='Cân nặng cần nằm trong khoảng 0,3–30 kg.';return; }
   if(length!==null&&(!Number.isFinite(length)||length<25||length>130)){ $('measureError').textContent='Chiều dài cần nằm trong khoảng 25–130 cm.';return; }
-  const id=$('measurementId').value||crypto.randomUUID(),old=state.measurements.findIndex(m=>m.id===id),entry={id,date,weight,length,note:$('measurementNote').value.trim().slice(0,200)};
-  if(old>=0)state.measurements[old]=entry;else state.measurements.push(entry);
-  if(save()){$('measureDialog').close();render();}
+  const id=$('measurementId').value||crypto.randomUUID(),entry={id,date,weight,length,note:$('measurementNote').value.trim().slice(0,200)};
+  const submit=$('measureForm').querySelector('[type=submit]');submit.disabled=true;$('measureError').textContent='Đang lưu vào Google Sheet…';
+  try{
+    if($('measurementId').value){
+      const current=await readSheet(),remote=current.measurements.find(m=>m.id===id),original=state.measurements.find(m=>m.id===id);
+      if(!remote)throw new Error('Lần đo này đã bị xóa trên Sheet. Hãy tải lại.');
+      if(JSON.stringify([remote.date,remote.weight,remote.length,remote.note])!==JSON.stringify([original?.date,original?.weight,original?.length,original?.note]))throw new Error('Số đo đã thay đổi trên Sheet. Hãy tải lại trước khi sửa.');
+      await updateMeasurement({...entry,row:remote.row});
+    }else{const current=await readSheet();if(current.rowCount>=900)throw new Error('Sheet đã có 900 dòng số đo; hãy liên hệ để mở rộng giới hạn.');await addMeasurement(entry);}
+    await refreshData();$('measureDialog').close();
+  }catch(error){$('measureError').textContent=error.message;cloudError(error);}finally{submit.disabled=false;}
 }
-function settingsSubmit(e){
+async function settingsSubmit(e){
   e.preventDefault();const birth=$('babyBirth').value,sex=$('babySex').value,weeks=Number($('gestationWeeks').value),days=Number($('gestationDays').value);
   if(!validDate(birth)||birth>today()){ $('settingsError').textContent='Vui lòng nhập ngày sinh hợp lệ.';return; }
   if(!WHO[sex]){$('settingsError').textContent='Vui lòng chọn giới tính dùng cho biểu đồ.';return;}
   if(!Number.isInteger(weeks)||weeks<20||weeks>42||!Number.isInteger(days)||days<0||days>6||weeks*7+days>294){$('settingsError').textContent='Vui lòng kiểm tra tuổi thai lúc sinh.';return;}
-  state.profile={name:$('babyName').value.trim().slice(0,30),sex,birth,weeks,days};
-  if(save()){$('settingsDialog').close();render();}
+  const profile={name:$('babyName').value.trim().slice(0,30),sex,birth,weeks,days};
+  const submit=$('settingsForm').querySelector('[type=submit]');submit.disabled=true;$('settingsError').textContent='Đang lưu vào Google Sheet…';
+  try{await writeProfile(profile);await refreshData();$('settingsDialog').close();}catch(error){$('settingsError').textContent=error.message;cloudError(error);}finally{submit.disabled=false;}
 }
-function exportData(){const data=JSON.stringify({version:1,exportedAt:new Date().toISOString(),...state},null,2),blob=new Blob([data],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`lon-len-cung-be-${today()}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-async function importData(file){if(!file)return;try{const parsed=JSON.parse(await file.text()),p=parsed.profile;if(!p||!WHO[p.sex]||!validDate(p.birth)||p.birth>today()||!Number.isInteger(p.weeks)||p.weeks<20||p.weeks>42||!Number.isInteger(p.days)||p.days<0||p.days>6||p.weeks*7+p.days>294||!Array.isArray(parsed.measurements)||parsed.measurements.length>10000||!parsed.measurements.every(m=>typeof m.id==='string'&&m.id.length<100&&validDate(m.date)&&m.date>=p.birth&&m.date<=today()&&[m.weight,m.length].every(v=>v===null||v===undefined||Number.isFinite(v))))throw new Error('invalid');if(!confirm('Nhập bản sao lưu sẽ thay thế hồ sơ và số đo hiện có trên máy này. Tiếp tục?'))return;state={profile:{name:String(p.name||'').slice(0,30),sex:p.sex,birth:p.birth,weeks:p.weeks,days:p.days},measurements:parsed.measurements.map(m=>({id:m.id,date:m.date,weight:m.weight??null,length:m.length??null,note:String(m.note||'').slice(0,200)}))};if(save()){$('settingsDialog').close();render();alert('Đã nhập bản sao lưu.');}}catch(_){alert('Tệp sao lưu không hợp lệ.');}finally{$('importFile').value='';}}
+function exportData(){const data=JSON.stringify({version:1,exportedAt:new Date().toISOString(),profile:state.profile,measurements:state.measurements.map(({row,...m})=>m)},null,2),blob=new Blob([data],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`lon-len-cung-be-${today()}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+async function importData(file){
+  if(!file)return false;
+  try{
+    if(!connected())throw new Error('Hãy kết nối Google Sheets trước.');
+    const parsed=JSON.parse(await file.text()),p=parsed.profile;
+    if(!p||!WHO[p.sex]||!validDate(p.birth)||p.birth>today()||!Number.isInteger(p.weeks)||p.weeks<20||p.weeks>42||!Number.isInteger(p.days)||p.days<0||p.days>6||p.weeks*7+p.days>294||!Array.isArray(parsed.measurements)||parsed.measurements.length>900||!parsed.measurements.every(m=>typeof m.id==='string'&&m.id.length<100&&validDate(m.date)&&m.date>=p.birth&&m.date<=today()&&[m.weight,m.length].every(v=>v===null||v===undefined||Number.isFinite(v))))throw new Error('Tệp sao lưu không hợp lệ.');
+    if(!confirm('Nhập bản sao lưu sẽ thay thế hồ sơ và mọi số đo hiện có trong Google Sheet. Tiếp tục?'))return false;
+    const profile={name:String(p.name||'').slice(0,30),sex:p.sex,birth:p.birth,weeks:p.weeks,days:p.days};
+    const measurements=parsed.measurements.map(m=>({id:m.id,date:m.date,weight:m.weight??null,length:m.length??null,note:String(m.note||'').slice(0,200)}));
+    const current=await readSheet();
+    await replaceSheet(profile,measurements,current.rowCount);
+    await refreshData();
+    if($('settingsDialog').open)$('settingsDialog').close();
+    alert('Đã nhập bản sao lưu vào Google Sheet.');
+    return true;
+  }catch(error){alert(error.message||'Không nhập được bản sao lưu.');return false;}
+  finally{$('importFile').value='';}
+}
 
 $('addButton').addEventListener('click',()=>openMeasure());$('addTextButton').addEventListener('click',()=>openMeasure());$('settingsButton').addEventListener('click',openSettings);
 $('weightTab').addEventListener('click',()=>{metric='weight';renderChart();});$('lengthTab').addEventListener('click',()=>{metric='length';renderChart();});
 $('rangeSelect').addEventListener('change',e=>{months=Number(e.target.value);renderChart();});
 $('measureForm').addEventListener('submit',measureSubmit);$('settingsForm').addEventListener('submit',settingsSubmit);
-$('deleteMeasurement').addEventListener('click',()=>{const id=$('measurementId').value;if(!id||!confirm('Xóa lần đo này?'))return;state.measurements=state.measurements.filter(m=>m.id!==id);if(save()){$('measureDialog').close();render();}});
+$('deleteMeasurement').addEventListener('click',async()=>{const id=$('measurementId').value;if(!id||!confirm('Xóa lần đo này khỏi Google Sheet?'))return;const button=$('deleteMeasurement');button.disabled=true;try{const current=await readSheet(),remote=current.measurements.find(m=>m.id===id),original=state.measurements.find(m=>m.id===id);if(!remote)throw new Error('Lần đo này đã bị xóa trên Sheet. Hãy tải lại.');if(JSON.stringify([remote.date,remote.weight,remote.length,remote.note])!==JSON.stringify([original?.date,original?.weight,original?.length,original?.note]))throw new Error('Số đo đã thay đổi trên Sheet. Hãy tải lại trước khi xóa.');await deleteMeasurement(remote,current.measureSheetId);await refreshData();$('measureDialog').close();}catch(error){$('measureError').textContent=error.message;cloudError(error);}finally{button.disabled=false;}});
 for(const btn of document.querySelectorAll('[data-close]'))btn.addEventListener('click',()=>$(btn.dataset.close).close());
 $('growthChart').addEventListener('click',e=>{const id=e.target?.dataset?.id;if(id)openMeasure(id);});
 $('exportButton').addEventListener('click',exportData);$('importButton').addEventListener('click',()=>$('importFile').click());$('importFile').addEventListener('change',e=>importData(e.target.files?.[0]));
 render();
+setCloudStatus(configured()?'Chưa kết nối · cần mạng để xem và lưu số đo':'Đang chờ hoàn tất cấu hình Google OAuth');
+preloadIdentity();
+$('connectButton').addEventListener('click',async()=>{const button=$('connectButton');button.disabled=true;setCloudStatus('Đang kết nối Google…');try{await connectGoogle();await refreshData();}catch(error){cloudError(error);}finally{button.disabled=false;}});
+$('refreshButton').addEventListener('click',async()=>{try{setCloudStatus('Đang tải dữ liệu…',true);await refreshData();}catch(error){cloudError(error);}});
+$('migrateButton').addEventListener('click',async()=>{const backup=legacyBackup();if(!backup){$('migrateButton').hidden=true;return;}const done=await importData(new Blob([backup],{type:'application/json'}));if(done){try{localStorage.removeItem(LEGACY_KEY);}catch{}$('migrateButton').hidden=true;}});
 window.addEventListener('resize',renderChart);
-if(!validDate(state.profile.birth)||!WHO[state.profile.sex])openSettings();
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js?v=4').catch(()=>{}));
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js?v=6').catch(()=>{}));

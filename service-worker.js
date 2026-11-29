@@ -1,5 +1,5 @@
-const CACHE = 'lon-len-v4';
-const CORE = ['./','./index.html','./style.css?v=4','./app.js?v=4','./who-data.js','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
+const CACHE = 'lon-len-v6';
+const CORE = ['./','./index.html','./style.css?v=6','./app.js?v=6','./cloud-sheet.js?v=6','./cloud-config.js?v=6','./who-data.js','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
 });

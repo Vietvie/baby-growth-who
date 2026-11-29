@@ -22,3 +22,13 @@
 .preterm-links a:hover{background:#eee5f0}
 .preterm-body .preterm-footnote{font-size:.72rem;color:#9b8da0;margin-top:11px}
 @media(max-width:580px){.preterm-card{padding:16px;gap:10px;margin:-11px 0 30px}.preterm-icon{width:29px;height:29px;font-size:1rem}.preterm-heading{display:block}.preterm-heading h2{font-size:1.06rem}.preterm-age{display:inline-block;margin-top:9px;font-size:.7rem}.preterm-body p{font-size:.76rem}.preterm-links{display:grid}.preterm-links a{justify-content:center}.preterm-body .preterm-footnote{font-size:.68rem}}
+.cloud-card{display:flex;align-items:center;justify-content:space-between;gap:16px;border:1px solid #e7dbe8;background:#fff;border-radius:16px;padding:17px 22px;margin:-5px 0 15px;box-shadow:0 4px 16px #51445308}
+.cloud-card.connected{border-color:#d9e9df;background:#fbfefc}
+.cloud-card strong{font:900 .95rem Nunito,system-ui,sans-serif;color:#55465b}
+.cloud-card p{margin:3px 0 4px;color:#817484;font-size:.78rem;line-height:1.35}
+.cloud-card a{font-size:.75rem;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.cloud-actions{display:flex;gap:8px;align-items:center;flex:none;flex-wrap:wrap;justify-content:flex-end}
+.cloud-actions .primary-button{font-size:.78rem;padding:10px 13px;min-height:40px}
+.cloud-actions .outline-button{min-height:40px}
+button:disabled{opacity:.58;cursor:wait}
+@media(max-width:580px){.cloud-card{align-items:flex-start;flex-direction:column;padding:15px;margin:0 0 14px}.cloud-actions{width:100%;justify-content:stretch}.cloud-actions button{flex:1}.cloud-actions #migrateButton{flex-basis:100%}.hero .private-note{white-space:normal}}
