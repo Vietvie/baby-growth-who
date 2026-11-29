@@ -1,4 +1,4 @@
-const CACHE = 'lon-len-v2';
+const CACHE = 'lon-len-v3';
 const CORE = ['./','./index.html','./style.css','./app.js','./who-data.js','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));

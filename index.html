@@ -40,8 +40,18 @@
         <div class="age-item due-item"><span class="age-icon mint" aria-hidden="true">⌁</span><div><span class="small-label">Mốc 40 tuần</span><strong id="dueDate">—</strong></div></div>
       </section>
 
+      <section class="preterm-card" aria-labelledby="pretermTitle">
+        <div class="preterm-icon" aria-hidden="true">✳</div>
+        <div class="preterm-body">
+          <div class="preterm-heading"><div><div class="section-kicker">DÀNH CHO BÉ SINH NON</div><h2 id="pretermTitle">Biểu đồ Fenton 2025</h2></div><span class="preterm-age" id="postmenstrualAge">Tuổi thai hiện tại: —</span></div>
+          <p>Fenton theo tuổi thai 22–50 tuần, gồm cân nặng, chiều dài và vòng đầu. Biểu đồ WHO bên dưới dùng tuổi hiệu chỉnh và không cho cùng kết quả bách phân vị trong giai đoạn này.</p>
+          <div class="preterm-links"><a id="fentonChartLink" href="https://live-ucalgary.ucalgary.ca/sites/default/files/teams/418/2025_English_Girls.pdf" target="_blank" rel="noopener">Xem biểu đồ Fenton gốc</a><a href="https://fentongrowth.ca/" target="_blank" rel="noopener">Mở công cụ Fenton chính thức</a></div>
+          <p class="preterm-footnote">Web này chưa tự tính bách phân vị Fenton. Khi mở công cụ bên ngoài, dữ liệu bạn nhập ở đó chịu chính sách của trang đó.</p>
+        </div>
+      </section>
+
       <section class="chart-section" aria-labelledby="chartTitle">
-        <div class="section-heading"><div><div class="section-kicker">BIỂU ĐỒ TĂNG TRƯỞNG</div><h2 id="chartTitle">Bách phân vị của bé</h2></div><div class="who-pill">Theo chuẩn WHO <span>↗</span></div></div>
+        <div class="section-heading"><div><div class="section-kicker">THEO TUỔI HIỆU CHỈNH</div><h2 id="chartTitle">Biểu đồ WHO</h2></div><div class="who-pill">WHO</div></div>
         <div class="chart-card">
           <div class="chart-top"><div class="segmented" role="tablist" aria-label="Loại số đo"><button id="weightTab" class="active" role="tab" aria-selected="true" type="button">Cân nặng</button><button id="lengthTab" role="tab" aria-selected="false" type="button">Chiều dài</button></div><select id="rangeSelect" aria-label="Khoảng thời gian"><option value="6">0–6 tháng</option><option value="12">0–12 tháng</option><option value="24">0–24 tháng</option></select></div>
           <div class="chart-summary"><div><span class="small-label" id="latestLabel">SỐ ĐO GẦN NHẤT</span><div class="latest-value"><strong id="latestValue">Chưa có số đo</strong><span id="latestUnit"></span></div></div><div id="percentileBadge" class="percentile-badge muted">Thêm số đo để xem vị trí</div></div>
