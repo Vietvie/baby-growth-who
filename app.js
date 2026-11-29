@@ -159,4 +159,4 @@ $('exportButton').addEventListener('click',exportData);$('importButton').addEven
 render();
 window.addEventListener('resize',renderChart);
 if(!validDate(state.profile.birth)||!WHO[state.profile.sex])openSettings();
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js?v=4').catch(()=>{}));

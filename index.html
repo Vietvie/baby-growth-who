@@ -11,7 +11,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=4">
   <title>Lớn lên cùng bé · Theo dõi tăng trưởng</title>
 </head>
 <body>
@@ -72,6 +72,6 @@
   <dialog id="measureDialog" class="sheet"><form id="measureForm" method="dialog"><div class="sheet-head"><div><div class="section-kicker">GHI LẠI CỘT MỐC</div><h2 id="measureTitle">Thêm số đo</h2></div><button type="button" class="close-button" data-close="measureDialog" aria-label="Đóng">×</button></div><input id="measurementId" type="hidden"><label>Ngày đo<input id="measurementDate" type="date" required></label><div class="form-grid"><label>Cân nặng <span>(kg)</span><input id="measurementWeight" type="text" inputmode="decimal" placeholder="Ví dụ: 3,2"></label><label>Chiều dài <span>(cm)</span><input id="measurementLength" type="text" inputmode="decimal" placeholder="Ví dụ: 51,5"></label></div><label>Ghi chú <span>(tùy chọn)</span><textarea id="measurementNote" rows="2" placeholder="Một điều đáng nhớ hôm nay..."></textarea></label><p class="form-hint">Nhập ít nhất một số đo. Chiều dài là số đo khi bé nằm.</p><div id="measureError" class="form-error" role="alert"></div><div class="sheet-actions"><button id="deleteMeasurement" class="danger-button" type="button" hidden>Xóa lần đo</button><button class="primary-button" type="submit">Lưu số đo</button></div></form></dialog>
 
   <dialog id="settingsDialog" class="sheet"><form id="settingsForm" method="dialog"><div class="sheet-head"><div><div class="section-kicker">HỒ SƠ CỦA BÉ</div><h2>Thiết lập</h2></div><button type="button" class="close-button" data-close="settingsDialog" aria-label="Đóng">×</button></div><label>Tên gọi của bé <span>(tùy chọn)</span><input id="babyName" type="text" maxlength="30" placeholder="Bé yêu"></label><label>Giới tính dùng cho biểu đồ WHO<select id="babySex" required><option value="" disabled selected>Chọn giới tính</option><option value="girls">Bé gái</option><option value="boys">Bé trai</option></select></label><label>Ngày sinh<input id="babyBirth" type="date" required></label><div class="form-grid"><label>Tuổi thai lúc sinh · tuần<input id="gestationWeeks" type="number" min="20" max="42" required></label><label>Thêm ngày<input id="gestationDays" type="number" min="0" max="6" required></label></div><p class="form-hint">Tuổi hiệu chỉnh = tuổi thực − số ngày sinh sớm hơn 40 tuần.</p><div id="settingsError" class="form-error" role="alert"></div><button class="primary-button full-width" type="submit">Lưu thông tin</button><div class="data-tools"><h3>Dữ liệu trên thiết bị</h3><p>Số đo chỉ ở trong trình duyệt này. Hãy xuất bản sao lưu định kỳ, nhất là trước khi đổi iPhone hoặc xóa dữ liệu Safari.</p><div class="data-buttons"><button id="exportButton" type="button" class="outline-button">Xuất bản sao lưu</button><button id="importButton" type="button" class="outline-button">Nhập bản sao lưu</button><input id="importFile" type="file" accept="application/json,.json" hidden></div></div></form></dialog>
-  <script type="module" src="./app.js"></script>
+  <script type="module" src="./app.js?v=4"></script>
 </body>
 </html>
