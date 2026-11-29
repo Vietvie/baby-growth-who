@@ -6,6 +6,15 @@ const DEFAULT = { profile: { name: '', sex: '', birth: '', weeks: null, days: nu
 let FENTON = null;
 let FENTON_ERROR = '';
 const $ = (id) => document.getElementById(id);
+function applyTheme(theme, remember=false){
+  const dark=theme==='dark';
+  document.documentElement.dataset.theme=dark?'dark':'light';
+  document.querySelector('meta[name="theme-color"]').content=dark?'#17151d':'#fcf8f6';
+  $('themeButton').setAttribute('aria-pressed',String(dark));
+  $('themeButton').setAttribute('aria-label',dark?'Bật giao diện sáng':'Bật giao diện tối');
+  $('themeButton').title=dark?'Bật giao diện sáng':'Bật giao diện tối';
+  if(remember)try{localStorage.setItem('lon-len-theme',dark?'dark':'light')}catch{}
+}
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
 const dayNumber = (iso) => { const [y,m,d] = iso.split('-').map(Number); return Date.UTC(y,m-1,d)/86400000; };
 const fromDayNumber = (n) => new Date(n*86400000).toISOString().slice(0,10);
@@ -205,6 +214,8 @@ async function importData(file){
 }
 
 $('addButton').addEventListener('click',()=>openMeasure());$('addTextButton').addEventListener('click',()=>openMeasure());$('settingsButton').addEventListener('click',openSettings);
+applyTheme(document.documentElement.dataset.theme);
+$('themeButton').addEventListener('click',()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark',true));
 $('weightTab').addEventListener('click',()=>{metric='weight';renderChart();});$('lengthTab').addEventListener('click',()=>{metric='length';renderChart();});
 $('rangeSelect').addEventListener('change',e=>{months=Number(e.target.value);renderChart();});
 $('measureForm').addEventListener('submit',measureSubmit);$('settingsForm').addEventListener('submit',settingsSubmit);

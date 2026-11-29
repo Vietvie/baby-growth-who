@@ -1,0 +1,65 @@
+.top-actions{display:flex;align-items:center;gap:8px}
+#themeButton .sun-icon{display:none}
+html[data-theme="dark"] #themeButton .moon-icon{display:none}
+html[data-theme="dark"] #themeButton .sun-icon{display:block}
+html[data-theme="dark"]{color-scheme:dark;color:#eee8f0;background:#17151d}
+html[data-theme="dark"] body{background:#17151d}
+html[data-theme="dark"] a{color:#d5a9d8}
+html[data-theme="dark"] .brand,html[data-theme="dark"] .section-heading h2{color:#f0e8f1}
+html[data-theme="dark"] .brand em{color:#e3a8bc}
+html[data-theme="dark"] .brand-mark,html[data-theme="dark"] .age-icon.lilac{background:#49364f;color:#ead3ef}
+html[data-theme="dark"] .icon-button,html[data-theme="dark"] .close-button{background:#2c2633;border-color:#4a4051;color:#e8dce8;box-shadow:none}
+html[data-theme="dark"] .hero{background:linear-gradient(112deg,#3b2a3d 0%,#33293d 55%,#282b3b 100%)}
+html[data-theme="dark"] .hero h1{color:#f5eaf2}
+html[data-theme="dark"] .hero h1 span{color:#e5abc1}
+html[data-theme="dark"] .hero p,html[data-theme="dark"] .private-note{color:#d0bfd0}
+html[data-theme="dark"] .hero-art{opacity:.42}
+html[data-theme="dark"] .eyebrow,html[data-theme="dark"] .section-kicker{color:#d5a5cb}
+html[data-theme="dark"] .primary-button{background:#aa6d98;color:#fff;box-shadow:none}
+html[data-theme="dark"] .primary-button:hover{background:#b77ca7}
+html[data-theme="dark"] .cloud-card,html[data-theme="dark"] .cloud-card.connected,html[data-theme="dark"] .age-strip,html[data-theme="dark"] .chart-card,html[data-theme="dark"] .history-entry,html[data-theme="dark"] .install-card{background:#25212c;border-color:#43394a;box-shadow:none}
+html[data-theme="dark"] .cloud-card strong,html[data-theme="dark"] .age-item strong,html[data-theme="dark"] .history-date,html[data-theme="dark"] .install-card strong{color:#f0e7ef}
+html[data-theme="dark"] .cloud-card p,html[data-theme="dark"] .cloud-card span,html[data-theme="dark"] .small-label,html[data-theme="dark"] .history-note,html[data-theme="dark"] .install-card p{color:#bcafc0}
+html[data-theme="dark"] .age-divider,html[data-theme="dark"] .history-actions{border-color:#43394a;background-color:transparent}
+html[data-theme="dark"] .age-divider{background:#43394a}
+html[data-theme="dark"] .age-icon.peach{background:#533d43;color:#f2bdad}
+html[data-theme="dark"] .age-icon.mint{background:#33483f;color:#b4d5c0}
+html[data-theme="dark"] .segmented{background:#342d3b}
+html[data-theme="dark"] .standard-tabs{background:#3b3143}
+html[data-theme="dark"] .segmented button{color:#c6b8c8}
+html[data-theme="dark"] .segmented button.active{background:#5b4660;color:#fff;box-shadow:none}
+html[data-theme="dark"] .outline-button,html[data-theme="dark"] .danger-button,html[data-theme="dark"] select{background-color:#302936;border-color:#59485e;color:#e9d9e9}
+html[data-theme="dark"] .latest-value strong{color:#f1e8f1}
+html[data-theme="dark"] .latest-value span,html[data-theme="dark"] .chart-legend,html[data-theme="dark"] .chart-caption{color:#bbadbd}
+html[data-theme="dark"] .percentile-badge{background:#543b50;color:#f1b7cf}
+html[data-theme="dark"] .percentile-badge.muted{background:#3b3440;color:#c5b8c7}
+html[data-theme="dark"] .plot-wrap svg text{fill:#bdaebe}
+html[data-theme="dark"] .plot-wrap svg text[font-weight="700"]{fill:#e2d1e5}
+html[data-theme="dark"] .plot-wrap svg line{stroke:#4a4051}
+html[data-theme="dark"] .plot-wrap svg path[fill="#faf6fa"]{fill:#342b3c}
+html[data-theme="dark"] .plot-wrap svg path[stroke="#806f8b"]{stroke:#d8b7e0}
+html[data-theme="dark"] .plot-wrap svg path[stroke="#d2c5d6"],html[data-theme="dark"] .plot-wrap svg path[stroke="#d5c8d7"]{stroke:#98849f}
+html[data-theme="dark"] .plot-wrap svg path[stroke="#e48787"]{stroke:#eaa3a7}
+html[data-theme="dark"] .plot-wrap svg circle[stroke="#e48787"]{fill:#25212c;stroke:#eaa3a7}
+html[data-theme="dark"] .plot-wrap svg rect[fill="#faf7f9"]{fill:#332c39}
+html[data-theme="dark"] .empty-history{background:#29232e;border-color:#59485e;color:#c5b8c7}
+html[data-theme="dark"] .empty-history .empty-icon{background:#49374a;color:#e3b9d4}
+html[data-theme="dark"] .empty-history strong,html[data-theme="dark"] .history-metrics span{color:#e9dfe9}
+html[data-theme="dark"] .history-metrics small{color:#b7a8bb}
+html[data-theme="dark"] .history-edit{color:#d9add8}
+html[data-theme="dark"] .history-delete,html[data-theme="dark"] .danger-button{color:#f1a0aa}
+html[data-theme="dark"] .history-actions button:hover{background:#3b3040}
+html[data-theme="dark"] .info-card{background:#302a39;color:#c6b9c9}
+html[data-theme="dark"] .info-icon{background:#504258;color:#e2d4e6}
+html[data-theme="dark"] .info-card strong{color:#eee4ef}
+html[data-theme="dark"] .install-mark{background:#493649;color:#e6b7d3}
+html[data-theme="dark"] footer{border-color:#403748;color:#b6a9b9}
+html[data-theme="dark"] .source-links a{color:#d7aed9}
+html[data-theme="dark"] .sheet{background:#28232f;color:#eee5ef}
+html[data-theme="dark"] .sheet::backdrop{background:#100d13b8}
+html[data-theme="dark"] .sheet label{color:#e2d4e3}
+html[data-theme="dark"] .sheet label span,html[data-theme="dark"] .form-hint,html[data-theme="dark"] .data-tools p{color:#b9a9bc}
+html[data-theme="dark"] .sheet input:not([type=hidden]),html[data-theme="dark"] .sheet textarea,html[data-theme="dark"] .sheet select{background-color:#342c3a;border-color:#584a5f;color:#f1e8f1}
+html[data-theme="dark"] .data-tools{border-color:#473b4e}
+html[data-theme="dark"] .form-error{color:#ffadb5}
+html[data-theme="dark"] .update-notice{background:#392c40;border-color:#634b68;color:#efdaef}

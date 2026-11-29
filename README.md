@@ -6,6 +6,8 @@ Mở trang: https://vietvie.github.io/baby-growth-who/
 
 Trên iPhone, mở bằng Safari, chọn **Chia sẻ → Thêm vào Màn hình chính**. Số đo không tự đồng bộ giữa các thiết bị hoặc giữa Safari và các trình duyệt khác. Hãy dùng **Xuất sao lưu** để lưu tệp JSON; tệp này có thể được nhập trên máy khác. Xóa dữ liệu trang web trong Safari sẽ xóa số đo nếu không có bản sao lưu.
 
+Nút trăng/mặt trời ở góc trên chuyển giữa giao diện sáng và tối. Lần đầu mở web dùng giao diện sáng; lựa chọn sau đó được nhớ trên thiết bị đang dùng.
+
 Ứng dụng mở từ biểu tượng Màn hình chính dùng vùng lưu dữ liệu riêng với Safari. Nếu đã nhập số đo trong Safari, hãy xuất JSON ở Safari rồi nhập trong ứng dụng. Khi có bản web mới, ứng dụng kiểm tra lúc mở và hiện nút **Tải bản mới** sau khi mã mới sẵn sàng. Việc thay tệp ứng dụng không xóa số đo trong `localStorage`.
 
 ## Hai biểu đồ
