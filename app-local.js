@@ -74,6 +74,7 @@ function renderChart(){
   $('weightTab').classList.toggle('active',metric==='weight');$('weightTab').setAttribute('aria-selected',metric==='weight');
   $('lengthTab').classList.toggle('active',metric==='length');$('lengthTab').setAttribute('aria-selected',metric==='length');
   const isWeight=metric==='weight',unit=isWeight?'kg':'cm',latest=latestFor(metric);
+  $('whoMetricLabel').textContent=isWeight?'CÂN NẶNG · KG':'CHIỀU DÀI · CM';
   if(!WHO[state.profile.sex]){
     $('latestValue').textContent='Chưa có số đo';$('latestValue').classList.add('empty');$('latestUnit').textContent='';$('percentileBadge').textContent='Thiết lập hồ sơ để bắt đầu';$('percentileBadge').classList.add('muted');
     $('growthChart').setAttribute('viewBox','0 0 390 230');
@@ -346,7 +347,24 @@ $('lengthTab').addEventListener('click', renderFentonChart);
 $('fentonRangeSelect').addEventListener('change', renderFentonChart);
 $('fentonGrowthChart').addEventListener('click', e => { const id = e.target?.dataset?.id; if (id) openMeasure(id); });
 window.addEventListener('resize', renderFentonChart);
-renderFentonChart();
+function selectStandard(standard) {
+  const fenton=standard==='fenton';
+  $('fentonPanel').hidden=!fenton;
+  $('whoPanel').hidden=fenton;
+  for(const [id,selected] of [['fentonStandardTab',fenton],['whoStandardTab',!fenton]]){
+    const tab=$(id);tab.classList.toggle('active',selected);tab.setAttribute('aria-selected',String(selected));tab.tabIndex=selected?0:-1;
+  }
+  if(fenton)renderFentonChart();else renderChart();
+}
+$('fentonStandardTab').addEventListener('click',()=>selectStandard('fenton'));
+$('whoStandardTab').addEventListener('click',()=>selectStandard('who'));
+for(const id of ['fentonStandardTab','whoStandardTab'])$(id).addEventListener('keydown',e=>{
+  if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+  e.preventDefault();
+  const next=e.key==='ArrowLeft'||e.key==='Home'?'fenton':'who';
+  selectStandard(next);$(next==='fenton'?'fentonStandardTab':'whoStandardTab').focus();
+});
+selectStandard('fenton');
 
 $('exportQuickButton').addEventListener('click', exportData);
 refreshData().catch(cloudError);

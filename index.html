@@ -11,8 +11,8 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-  <link rel="stylesheet" href="./style.css?v=11">
-  <link rel="stylesheet" href="./fenton-style.css?v=11">
+  <link rel="stylesheet" href="./style.css?v=12">
+  <link rel="stylesheet" href="./fenton-style.css?v=12">
   <title>Lớn lên cùng bé · Theo dõi tăng trưởng</title>
 </head>
 <body>
@@ -47,9 +47,14 @@
         <div class="age-item due-item"><span class="age-icon mint" aria-hidden="true">⌁</span><div><span class="small-label">Mốc 40 tuần</span><strong id="dueDate">—</strong></div></div>
       </section>
 
-      <div class="comparison-grid" aria-label="Đối chiếu biểu đồ Fenton và WHO">
-  <section class="chart-section fenton-section" aria-labelledby="fentonChartTitle">
-    <div class="section-heading"><div><div class="section-kicker">THEO TUỔI THAI HIỆN TẠI</div><h2 id="fentonChartTitle">Biểu đồ Fenton 2025</h2></div><div class="who-pill">Fenton</div></div>
+      <section class="growth-section" aria-label="Biểu đồ tăng trưởng">
+        <div class="chart-switcher">
+          <div class="segmented standard-tabs" role="tablist" aria-label="Chọn biểu đồ"><button id="fentonStandardTab" class="active" role="tab" aria-selected="true" aria-controls="fentonPanel" type="button">Fenton</button><button id="whoStandardTab" role="tab" aria-selected="false" aria-controls="whoPanel" type="button">WHO</button></div>
+          <div class="segmented metric-tabs" role="tablist" aria-label="Loại số đo"><button id="weightTab" class="active" role="tab" aria-selected="true" type="button">Cân nặng</button><button id="lengthTab" role="tab" aria-selected="false" type="button">Chiều dài</button></div>
+        </div>
+        <div class="chart-view">
+  <section id="fentonPanel" class="chart-section fenton-section" role="tabpanel" aria-labelledby="fentonStandardTab">
+    <div class="section-heading"><div><div class="section-kicker">THEO TUỔI THAI HIỆN TẠI</div><h2 id="fentonChartTitle">Biểu đồ Fenton 2025</h2></div></div>
     <div class="chart-card">
       <div class="chart-top"><span class="small-label" id="fentonMetricLabel">CÂN NẶNG · KG</span><select id="fentonRangeSelect" aria-label="Khoảng tuổi thai Fenton"><option value="focus">Gần tuổi của bé</option><option value="all">22–50 tuần</option></select></div>
       <div class="chart-summary"><div><span class="small-label" id="fentonLatestLabel">SỐ ĐO GẦN NHẤT</span><div class="latest-value"><strong id="fentonLatestValue">Chưa có số đo</strong><span id="fentonLatestUnit"></span></div></div><div id="fentonPercentileBadge" class="percentile-badge muted">Thêm số đo để xem vị trí</div></div>
@@ -59,10 +64,10 @@
     </div>
   </section>
 
-      <section class="chart-section" aria-labelledby="chartTitle">
-        <div class="section-heading"><div><div class="section-kicker">THEO TUỔI HIỆU CHỈNH</div><h2 id="chartTitle">Biểu đồ WHO</h2></div><div class="who-pill">WHO</div></div>
+      <section id="whoPanel" class="chart-section" role="tabpanel" aria-labelledby="whoStandardTab" hidden>
+        <div class="section-heading"><div><div class="section-kicker">THEO TUỔI HIỆU CHỈNH</div><h2 id="chartTitle">Biểu đồ WHO</h2></div></div>
         <div class="chart-card">
-          <div class="chart-top"><div class="segmented" role="tablist" aria-label="Loại số đo"><button id="weightTab" class="active" role="tab" aria-selected="true" type="button">Cân nặng</button><button id="lengthTab" role="tab" aria-selected="false" type="button">Chiều dài</button></div><select id="rangeSelect" aria-label="Khoảng thời gian"><option value="6">0–6 tháng</option><option value="12">0–12 tháng</option><option value="24">0–24 tháng</option></select></div>
+          <div class="chart-top"><span class="small-label" id="whoMetricLabel">CÂN NẶNG · KG</span><select id="rangeSelect" aria-label="Khoảng thời gian"><option value="6">0–6 tháng</option><option value="12">0–12 tháng</option><option value="24">0–24 tháng</option></select></div>
           <div class="chart-summary"><div><span class="small-label" id="latestLabel">SỐ ĐO GẦN NHẤT</span><div class="latest-value"><strong id="latestValue">Chưa có số đo</strong><span id="latestUnit"></span></div></div><div id="percentileBadge" class="percentile-badge muted">Thêm số đo để xem vị trí</div></div>
           <div class="plot-wrap"><svg id="growthChart" viewBox="0 0 760 340" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Biểu đồ bách phân vị WHO"></svg></div>
           <div class="chart-legend"><span><i class="legend-line coral"></i> Số đo của bé</span><span><i class="legend-line dark"></i> Trung vị P50</span><span><i class="legend-line soft"></i> P3, P15, P85, P97</span></div>
@@ -70,7 +75,8 @@
         </div>
       </section>
 
-      </div>
+        </div>
+      </section>
 
       <section class="history-section" aria-labelledby="historyTitle"><div class="section-heading"><div><div class="section-kicker">NHẬT KÝ CỦA BÉ</div><h2 id="historyTitle">Các lần đo</h2></div><button id="addTextButton" class="text-button" type="button">+ Thêm số đo</button></div><div id="historyList" class="history-list"></div></section>
 
@@ -83,6 +89,6 @@
   <dialog id="measureDialog" class="sheet"><form id="measureForm" method="dialog"><div class="sheet-head"><div><div class="section-kicker">GHI LẠI CỘT MỐC</div><h2 id="measureTitle">Thêm số đo</h2></div><button type="button" class="close-button" data-close="measureDialog" aria-label="Đóng">×</button></div><input id="measurementId" type="hidden"><label>Ngày đo<input id="measurementDate" type="date" required></label><div class="form-grid"><label>Cân nặng <span>(kg)</span><input id="measurementWeight" type="text" inputmode="decimal" placeholder="Ví dụ: 3,2"></label><label>Chiều dài <span>(cm)</span><input id="measurementLength" type="text" inputmode="decimal" placeholder="Ví dụ: 51,5"></label></div><label>Ghi chú <span>(tùy chọn)</span><textarea id="measurementNote" rows="2" placeholder="Một điều đáng nhớ hôm nay..."></textarea></label><p class="form-hint">Nhập ít nhất một số đo. Chiều dài là số đo khi bé nằm.</p><div id="measureError" class="form-error" role="alert"></div><div class="sheet-actions"><button id="deleteMeasurement" class="danger-button" type="button" hidden>Xóa lần đo</button><button class="primary-button" type="submit">Lưu số đo</button></div></form></dialog>
 
   <dialog id="settingsDialog" class="sheet"><form id="settingsForm" method="dialog"><div class="sheet-head"><div><div class="section-kicker">HỒ SƠ CỦA BÉ</div><h2>Thiết lập</h2></div><button type="button" class="close-button" data-close="settingsDialog" aria-label="Đóng">×</button></div><label>Tên gọi của bé <span>(tùy chọn)</span><input id="babyName" type="text" maxlength="30" placeholder="Bé yêu"></label><label>Giới tính dùng cho biểu đồ<select id="babySex" required><option value="" disabled selected>Chọn giới tính</option><option value="girls">Bé gái</option><option value="boys">Bé trai</option></select></label><label>Ngày sinh<input id="babyBirth" type="date" required></label><div class="form-grid"><label>Tuổi thai lúc sinh · tuần<input id="gestationWeeks" type="number" min="20" max="42" required></label><label>Thêm ngày<input id="gestationDays" type="number" min="0" max="6" required></label></div><p class="form-hint">Tuổi hiệu chỉnh = tuổi thực − số ngày sinh sớm hơn 40 tuần.</p><div id="settingsError" class="form-error" role="alert"></div><button class="primary-button full-width" type="submit">Lưu thông tin</button><div class="data-tools"><h3>Dữ liệu trên thiết bị</h3><p>Bạn có thể xuất bản sao lưu hoặc nhập dữ liệu cũ từ tệp JSON. Nhập sẽ thay thế toàn bộ hồ sơ và số đo trên thiết bị này.</p><div class="data-buttons"><button id="exportButton" type="button" class="outline-button">Xuất bản sao lưu</button><button id="importButton" type="button" class="outline-button">Nhập bản sao lưu</button><input id="importFile" type="file" accept="application/json,.json" hidden></div></div></form></dialog>
-  <script type="module" src="./app-local.js?v=11"></script>
+  <script type="module" src="./app-local.js?v=12"></script>
 </body>
 </html>

@@ -13,7 +13,7 @@ Trên iPhone, mở bằng Safari, chọn **Chia sẻ → Thêm vào Màn hình c
 - Fenton 2025: tuổi thai hiện tại, từ khoảng 22 đến 50 tuần. Bảng LMS được tải khi mở lần đầu, sau đó được lưu trong trình duyệt để dùng lại. Chỉ dữ liệu tham chiếu được tải từ máy chủ ngoài; hồ sơ và số đo không được gửi đi.
 - WHO: tuổi hiệu chỉnh, bắt đầu ở mốc 40 tuần. Trước mốc đó, web vẫn lưu số đo nhưng chưa hiển thị bách phân vị WHO.
 
-Hai biểu đồ dùng chung các lần đo, chuyển giữa cân nặng và chiều dài bằng một nút. Bản này chưa hỗ trợ vòng đầu.
+Hai biểu đồ dùng chung các lần đo. Chuyển giữa **Fenton / WHO** bằng tab biểu đồ, và giữa **Cân nặng / Chiều dài** bằng tab số đo. Bản này chưa hỗ trợ vòng đầu.
 
 Trong **Các lần đo**, chọn **Sửa** để đổi ngày, cân nặng, chiều dài hoặc ghi chú. Chọn **Xóa** để bỏ một lần đo nhập nhầm; web sẽ hỏi xác nhận trước khi xóa.
 
