@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fcf8f6">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Lớn lên">
+  <meta name="description" content="Theo dõi cân nặng và chiều dài của bé theo chuẩn tăng trưởng WHO và tuổi hiệu chỉnh. Dữ liệu lưu trên thiết bị.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="stylesheet" href="./style.css">
+  <title>Lớn lên cùng bé · Theo dõi tăng trưởng</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">✿</span><span>Lớn lên <em>cùng bé</em></span></div>
+      <button id="settingsButton" class="icon-button" type="button" aria-label="Thiết lập thông tin bé"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06-1.86 1.86-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.04 1.56V20H9v-.05A1.7 1.7 0 0 0 7.96 18.4a1.7 1.7 0 0 0-1.87.34l-.06.06-1.86-1.86.06-.06A1.7 1.7 0 0 0 4.57 15 1.7 1.7 0 0 0 3 13.96H3v-3.92h.05A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06L6.06 5.2l.06.06A1.7 1.7 0 0 0 8 5.6 1.7 1.7 0 0 0 9.04 4H15a1.7 1.7 0 0 0 1.04 1.6 1.7 1.7 0 0 0 1.87-.34l.06-.06 1.86 1.86-.06.06A1.7 1.7 0 0 0 19.43 9 1.7 1.7 0 0 0 21 10.04v3.92A1.7 1.7 0 0 0 19.4 15Z"/></svg></button>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="pulse-dot"></span> HÀNH TRÌNH CỦA BÉ</div>
+          <h1 id="heroTitle">Mỗi ngày lớn lên,<br><span>một niềm vui nhỏ.</span></h1>
+          <p id="heroSubtitle">Theo dõi từng cột mốc của bé theo tuổi hiệu chỉnh.</p>
+          <div class="hero-actions"><button id="addButton" class="primary-button" type="button"><span aria-hidden="true">＋</span> Thêm số đo</button><span class="private-note"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="8" width="12" height="9" rx="2"/><path d="M6.5 8V6a3.5 3.5 0 0 1 7 0v2"/></svg> Lưu riêng trên máy</span></div>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="art-sun"></div><div class="art-cloud art-cloud-one"></div><div class="art-cloud art-cloud-two"></div><div class="art-hill art-hill-back"></div><div class="art-hill art-hill-front"></div><div class="art-sprout"><span></span><span></span><i></i></div><div class="art-spark s1">✦</div><div class="art-spark s2">✧</div></div>
+      </section>
+
+      <section class="age-strip" aria-label="Thông tin tuổi của bé">
+        <div class="age-item"><span class="age-icon lilac" aria-hidden="true">♡</span><div><span class="small-label">Tuổi thực</span><strong id="chronologicalAge">—</strong></div></div>
+        <div class="age-divider"></div>
+        <div class="age-item"><span class="age-icon peach" aria-hidden="true">✦</span><div><span class="small-label">Tuổi hiệu chỉnh</span><strong id="correctedAge">—</strong></div></div>
+        <div class="age-divider"></div>
+        <div class="age-item due-item"><span class="age-icon mint" aria-hidden="true">⌁</span><div><span class="small-label">Mốc 40 tuần</span><strong id="dueDate">—</strong></div></div>
+      </section>
+
+      <section class="chart-section" aria-labelledby="chartTitle">
+        <div class="section-heading"><div><div class="section-kicker">BIỂU ĐỒ TĂNG TRƯỞNG</div><h2 id="chartTitle">Bách phân vị của bé</h2></div><div class="who-pill">Theo chuẩn WHO <span>↗</span></div></div>
+        <div class="chart-card">
+          <div class="chart-top"><div class="segmented" role="tablist" aria-label="Loại số đo"><button id="weightTab" class="active" role="tab" aria-selected="true" type="button">Cân nặng</button><button id="lengthTab" role="tab" aria-selected="false" type="button">Chiều dài</button></div><select id="rangeSelect" aria-label="Khoảng thời gian"><option value="6">0–6 tháng</option><option value="12">0–12 tháng</option><option value="24">0–24 tháng</option></select></div>
+          <div class="chart-summary"><div><span class="small-label" id="latestLabel">SỐ ĐO GẦN NHẤT</span><div class="latest-value"><strong id="latestValue">Chưa có số đo</strong><span id="latestUnit"></span></div></div><div id="percentileBadge" class="percentile-badge muted">Thêm số đo để xem vị trí</div></div>
+          <div class="plot-wrap"><svg id="growthChart" viewBox="0 0 760 340" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Biểu đồ bách phân vị WHO"></svg></div>
+          <div class="chart-legend"><span><i class="legend-line coral"></i> Số đo của bé</span><span><i class="legend-line dark"></i> Trung vị P50</span><span><i class="legend-line soft"></i> P3, P15, P85, P97</span></div>
+          <p class="chart-caption" id="chartCaption">Đường tham chiếu theo tuổi hiệu chỉnh. Bách phân vị cho biết vị trí so với chuẩn WHO, không tự xác định tình trạng sức khỏe.</p>
+        </div>
+      </section>
+
+      <section class="history-section" aria-labelledby="historyTitle"><div class="section-heading"><div><div class="section-kicker">NHẬT KÝ CỦA BÉ</div><h2 id="historyTitle">Các lần đo</h2></div><button id="addTextButton" class="text-button" type="button">+ Thêm số đo</button></div><div id="historyList" class="history-list"></div></section>
+
+      <section class="info-card"><div class="info-icon">i</div><div><strong>Về tuổi hiệu chỉnh</strong><p>Tuổi hiệu chỉnh được tính từ tuổi thai lúc sinh đến mốc 40 tuần. Biểu đồ WHO bắt đầu từ tuổi hiệu chỉnh 0 ngày.</p><p>Các ngày nằm giữa mốc tuần hoặc tháng trong bảng WHO được ước tính bằng nội suy LMS.</p></div></section>
+      <section class="install-card"><div class="install-mark" aria-hidden="true">✿</div><div><strong>Đưa web ra màn hình iPhone</strong><p>Mở liên kết bằng Safari, chạm nút Chia sẻ □↑, rồi chọn “Thêm vào Màn hình chính”. Sau lần mở đầu tiên, web có thể dùng khi không có mạng.</p></div></section>
+    </main>
+    <footer><span>Được làm để lưu giữ từng bước lớn lên ♡</span><span>Chỉ dùng để theo dõi, không thay thế tư vấn của bác sĩ.</span><div class="source-links">Nguồn: <a href="https://www.who.int/tools/child-growth-standards/standards/weight-for-age" target="_blank" rel="noopener">WHO cân nặng</a> · <a href="https://www.who.int/tools/child-growth-standards/standards/length-height-for-age" target="_blank" rel="noopener">WHO chiều dài</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK586708/" target="_blank" rel="noopener">Tuổi hiệu chỉnh</a></div></footer>
+  </div>
+
+  <dialog id="measureDialog" class="sheet"><form id="measureForm" method="dialog"><div class="sheet-head"><div><div class="section-kicker">GHI LẠI CỘT MỐC</div><h2 id="measureTitle">Thêm số đo</h2></div><button type="button" class="close-button" data-close="measureDialog" aria-label="Đóng">×</button></div><input id="measurementId" type="hidden"><label>Ngày đo<input id="measurementDate" type="date" required></label><div class="form-grid"><label>Cân nặng <span>(kg)</span><input id="measurementWeight" type="text" inputmode="decimal" placeholder="Ví dụ: 3,2"></label><label>Chiều dài <span>(cm)</span><input id="measurementLength" type="text" inputmode="decimal" placeholder="Ví dụ: 51,5"></label></div><label>Ghi chú <span>(tùy chọn)</span><textarea id="measurementNote" rows="2" placeholder="Một điều đáng nhớ hôm nay..."></textarea></label><p class="form-hint">Nhập ít nhất một số đo. Chiều dài là số đo khi bé nằm.</p><div id="measureError" class="form-error" role="alert"></div><div class="sheet-actions"><button id="deleteMeasurement" class="danger-button" type="button" hidden>Xóa lần đo</button><button class="primary-button" type="submit">Lưu số đo</button></div></form></dialog>
+
+  <dialog id="settingsDialog" class="sheet"><form id="settingsForm" method="dialog"><div class="sheet-head"><div><div class="section-kicker">HỒ SƠ CỦA BÉ</div><h2>Thiết lập</h2></div><button type="button" class="close-button" data-close="settingsDialog" aria-label="Đóng">×</button></div><label>Tên gọi của bé <span>(tùy chọn)</span><input id="babyName" type="text" maxlength="30" placeholder="Bé yêu"></label><label>Giới tính dùng cho biểu đồ WHO<select id="babySex" required><option value="" disabled selected>Chọn giới tính</option><option value="girls">Bé gái</option><option value="boys">Bé trai</option></select></label><label>Ngày sinh<input id="babyBirth" type="date" required></label><div class="form-grid"><label>Tuổi thai lúc sinh · tuần<input id="gestationWeeks" type="number" min="20" max="42" required></label><label>Thêm ngày<input id="gestationDays" type="number" min="0" max="6" required></label></div><p class="form-hint">Tuổi hiệu chỉnh = tuổi thực − số ngày sinh sớm hơn 40 tuần.</p><div id="settingsError" class="form-error" role="alert"></div><button class="primary-button full-width" type="submit">Lưu thông tin</button><div class="data-tools"><h3>Dữ liệu trên thiết bị</h3><p>Số đo chỉ ở trong trình duyệt này. Hãy xuất bản sao lưu định kỳ, nhất là trước khi đổi iPhone hoặc xóa dữ liệu Safari.</p><div class="data-buttons"><button id="exportButton" type="button" class="outline-button">Xuất bản sao lưu</button><button id="importButton" type="button" class="outline-button">Nhập bản sao lưu</button><input id="importFile" type="file" accept="application/json,.json" hidden></div></div></form></dialog>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
