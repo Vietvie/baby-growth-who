@@ -1,5 +1,5 @@
-const CACHE = 'lon-len-v10';
-const CORE = ['./','./index.html','./style.css?v=10','./fenton-style.css?v=10','./app-local.js?v=10','./local-storage.js','./fenton-reference.js','./who-data.js','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
+const CACHE = 'lon-len-v11';
+const CORE = ['./','./index.html','./style.css?v=11','./fenton-style.css?v=11','./app-local.js?v=11','./local-storage.js','./fenton-reference.js','./who-data.js','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
 });

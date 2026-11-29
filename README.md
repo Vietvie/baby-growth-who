@@ -15,6 +15,8 @@ Trên iPhone, mở bằng Safari, chọn **Chia sẻ → Thêm vào Màn hình c
 
 Hai biểu đồ dùng chung các lần đo, chuyển giữa cân nặng và chiều dài bằng một nút. Bản này chưa hỗ trợ vòng đầu.
 
+Trong **Các lần đo**, chọn **Sửa** để đổi ngày, cân nặng, chiều dài hoặc ghi chú. Chọn **Xóa** để bỏ một lần đo nhập nhầm; web sẽ hỏi xác nhận trước khi xóa.
+
 ## Nguồn
 
 - [Fenton 2025, University of Calgary](https://fentongrowth.ca/) và [dữ liệu LMS dùng cho web](https://opendataarchive.github.io/raw-data/fenton2025_lmsdata.csv)

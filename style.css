@@ -18,5 +18,14 @@
 .cloud-actions{display:flex;gap:8px;align-items:center;flex:none;flex-wrap:wrap;justify-content:flex-end}
 .cloud-actions .primary-button{font-size:.78rem;padding:10px 13px;min-height:40px}
 .cloud-actions .outline-button{min-height:40px}
+.history-entry{border:1px solid #eee7e8;background:#fff;border-radius:14px;overflow:hidden}
+.history-details{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px 19px}
+.history-details>div:first-child{min-width:0}
+.history-actions{display:flex;justify-content:flex-end;gap:8px;border-top:1px solid #f2ecef;padding:7px 11px}
+.history-actions button{min-height:44px;min-width:65px;border:0;border-radius:8px;background:transparent;font-size:.8rem;font-weight:800}
+.history-edit{color:#9c6e89}
+.history-delete{color:#b65a62}
+.history-actions button:hover{background:#f8f2f6}
+@media(max-width:580px){.history-details{padding:12px 13px}.history-actions{padding:5px 8px}}
 button:disabled{opacity:.58;cursor:wait}
 @media(max-width:580px){.cloud-card{align-items:flex-start;flex-direction:column;padding:15px;margin:0 0 14px}.cloud-actions{width:100%;justify-content:stretch}.cloud-actions button{flex:1}.cloud-actions #migrateButton{flex-basis:100%}.hero .private-note{white-space:normal}}

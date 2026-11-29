@@ -112,14 +112,31 @@ function renderHistory(){
   const container=$('historyList');container.replaceChildren();
   const rows=[...state.measurements].sort((a,b)=>b.date.localeCompare(a.date));
   if(!rows.length){container.innerHTML='<div class="empty-history"><div class="empty-icon" aria-hidden="true">♡</div><div><strong>Chưa có lần đo nào</strong><p>Bắt đầu với số đo gần đây nhất của bé nhé.</p></div></div>';return;}
-  for(const m of rows){const btn=document.createElement('button');btn.type='button';btn.className='history-row';const left=document.createElement('div'),right=document.createElement('div');right.className='history-metrics';const date=document.createElement('div');date.className='history-date';date.textContent=formatDate(m.date);left.append(date);const age=document.createElement('div');age.className='history-note';age.textContent=`${ageLabel(correctedDays(m.date,state.profile))}${m.note?' · '+m.note:''}`;left.append(age);for(const [key,unit] of [['weight','kg'],['length','cm']])if(Number.isFinite(m[key])){const span=document.createElement('span');span.textContent=String(m[key]).replace('.',',');const small=document.createElement('small');small.textContent=unit;span.append(small);right.append(span);}btn.append(left,right);btn.addEventListener('click',()=>openMeasure(m.id));container.append(btn);}
+  for (const m of rows) {
+    const entry=document.createElement('article');entry.className='history-entry';
+    const details=document.createElement('div');details.className='history-details';
+    const left=document.createElement('div'),right=document.createElement('div');right.className='history-metrics';
+    const date=document.createElement('div');date.className='history-date';date.textContent=formatDate(m.date);left.append(date);
+    const age=document.createElement('div');age.className='history-note';
+    const ageText=validDate(state.profile.birth)?ageLabel(correctedDays(m.date,state.profile)):'';
+    age.textContent=[ageText,m.note].filter(Boolean).join(' · ');left.append(age);
+    for(const [key,unit] of [['weight','kg'],['length','cm']])if(Number.isFinite(m[key])){
+      const span=document.createElement('span');span.textContent=String(m[key]).replace('.',',');
+      const small=document.createElement('small');small.textContent=unit;span.append(small);right.append(span);
+    }
+    details.append(left,right);
+    const actions=document.createElement('div');actions.className='history-actions';
+    const edit=document.createElement('button');edit.type='button';edit.className='history-edit';edit.textContent='Sửa';edit.setAttribute('aria-label',`Sửa số đo ngày ${formatDate(m.date)}`);edit.addEventListener('click',()=>openMeasure(m.id));
+    const remove=document.createElement('button');remove.type='button';remove.className='history-delete';remove.textContent='Xóa';remove.setAttribute('aria-label',`Xóa số đo ngày ${formatDate(m.date)}`);remove.addEventListener('click',()=>removeMeasurement(m.id));
+    actions.append(edit,remove);entry.append(details,actions);container.append(entry);
+  }
 }
 function render(){renderHeader();renderChart();renderHistory();}
 function openMeasure(id){
   if(!connected()){alert('Không mở được dữ liệu trên thiết bị.');return;}
   if(!validDate(state.profile.birth)||!WHO[state.profile.sex]){openSettings();return;}
   const m=state.measurements.find(v=>v.id===id);
-  $('measureTitle').textContent=m?'Sửa số đo':'Thêm số đo';$('measurementId').value=m?.id||'';$('measurementDate').value=m?.date||today();$('measurementDate').min=state.profile.birth;$('measurementDate').max=today();$('measurementWeight').value=m?.weight??'';$('measurementLength').value=m?.length??'';$('measurementNote').value=m?.note||'';$('measureError').textContent='';$('deleteMeasurement').hidden=!m;$('measureDialog').showModal();
+  $('measureTitle').textContent=m?'Sửa số đo':'Thêm số đo';$('measurementId').value=m?.id||'';$('measurementDate').value=m?.date||today();$('measurementDate').min=state.profile.birth;$('measurementDate').max=today();$('measurementWeight').value=m?.weight??'';$('measurementLength').value=m?.length??'';$('measurementNote').value=m?.note||'';$('measureError').textContent='';$('deleteMeasurement').hidden=!m;$('measureForm').querySelector('[type=submit]').textContent=m?'Lưu thay đổi':'Lưu số đo';$('measureDialog').showModal();
 }
 function openSettings(){
   if(!connected()){alert('Không mở được dữ liệu trên thiết bị.');return;}
@@ -142,6 +159,21 @@ async function measureSubmit(e){
     }else{const current=await readSheet();if(current.rowCount>=900)throw new Error('Đã đạt giới hạn 900 lần đo.');await addMeasurement(entry);}
     await refreshData();$('measureDialog').close();
   }catch(error){$('measureError').textContent=error.message;cloudError(error);}finally{submit.disabled=false;}
+}
+async function removeMeasurement(id){
+  const original=state.measurements.find(m=>m.id===id);
+  if(!original||!confirm(`Xóa số đo ngày ${formatDate(original.date)}?`))return;
+  const controls=[...document.querySelectorAll('.history-delete'),$('deleteMeasurement')];
+  controls.forEach(button=>button.disabled=true);
+  try{
+    const current=await readSheet(),saved=current.measurements.find(m=>m.id===id);
+    if(!saved)throw new Error('Không tìm thấy lần đo cần xóa.');
+    if(JSON.stringify([saved.date,saved.weight,saved.length,saved.note])!==JSON.stringify([original.date,original.weight,original.length,original.note]))throw new Error('Số đo đã thay đổi. Hãy tải lại trước khi xóa.');
+    await deleteMeasurement(saved);
+    await refreshData();
+    if($('measureDialog').open)$('measureDialog').close();
+  }catch(error){if($('measureDialog').open)$('measureError').textContent=error.message;else alert(error.message);cloudError(error);}
+  finally{controls.forEach(button=>button.disabled=false);}
 }
 async function settingsSubmit(e){
   e.preventDefault();const birth=$('babyBirth').value,sex=$('babySex').value,weeks=Number($('gestationWeeks').value),days=Number($('gestationDays').value);
@@ -175,7 +207,7 @@ $('addButton').addEventListener('click',()=>openMeasure());$('addTextButton').ad
 $('weightTab').addEventListener('click',()=>{metric='weight';renderChart();});$('lengthTab').addEventListener('click',()=>{metric='length';renderChart();});
 $('rangeSelect').addEventListener('change',e=>{months=Number(e.target.value);renderChart();});
 $('measureForm').addEventListener('submit',measureSubmit);$('settingsForm').addEventListener('submit',settingsSubmit);
-$('deleteMeasurement').addEventListener('click',async()=>{const id=$('measurementId').value;if(!id||!confirm('Xóa lần đo này khỏi thiết bị?'))return;const button=$('deleteMeasurement');button.disabled=true;try{const current=await readSheet(),remote=current.measurements.find(m=>m.id===id),original=state.measurements.find(m=>m.id===id);if(!remote)throw new Error('Không tìm thấy lần đo cần sửa.');if(JSON.stringify([remote.date,remote.weight,remote.length,remote.note])!==JSON.stringify([original?.date,original?.weight,original?.length,original?.note]))throw new Error('Số đo đã thay đổi. Hãy tải lại trước khi xóa.');await deleteMeasurement(remote);await refreshData();$('measureDialog').close();}catch(error){$('measureError').textContent=error.message;cloudError(error);}finally{button.disabled=false;}});
+$('deleteMeasurement').addEventListener('click',()=>removeMeasurement($('measurementId').value));
 for(const btn of document.querySelectorAll('[data-close]'))btn.addEventListener('click',()=>$(btn.dataset.close).close());
 $('growthChart').addEventListener('click',e=>{const id=e.target?.dataset?.id;if(id)openMeasure(id);});
 $('exportButton').addEventListener('click',exportData);$('importButton').addEventListener('click',()=>$('importFile').click());$('importFile').addEventListener('change',e=>importData(e.target.files?.[0]));
